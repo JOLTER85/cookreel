@@ -53,7 +53,7 @@ export default function TermsPage() {
           <div className="border-b border-slate-200 pb-5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-100 text-amber-900 text-xs font-mono uppercase tracking-widest mb-2">
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>Effective Date: November 1, 2026 · Last Updated: November 28, 2026</span>
+              <span>Effective Date: November 24, 2026 · Last Updated: November 28, 2026</span>
             </span>
             <h1 className="font-serif text-3xl font-bold text-slate-900">
               Terms &amp; Conditions, Food Safety Disclaimer &amp; DMCA Policy
@@ -80,10 +80,10 @@ export default function TermsPage() {
 
           <section className="space-y-2">
             <h2 className="font-serif text-xl font-bold text-slate-900">
-              3. User Submissions, Turnstile Verification &amp; Moderation Policy
+              3. User Submissions, Anti-Spam Verification &amp; Moderation Policy
             </h2>
             <p>
-              When submitting a recipe, cooking question, or reader review on CookReel, you must complete our human session verification challenge and confirm that your submission is your own original work. By submitting content, you grant CookReel a non-exclusive, royalty-free license to display, format, and moderate the submission on <strong>cookreel.com</strong>. Automated spam, promotional links, plagiarized recipes, or unsafe food-handling recommendations are strictly prohibited and subject to removal.
+              When submitting a recipe, cooking question, or reader review on CookReel, you must complete our anti-spam session verification challenge and confirm that your submission is your own original work. By submitting content, you grant CookReel a non-exclusive, royalty-free license to display, format, and moderate the submission on <strong>cookreel.com</strong>. Automated spam, promotional links, plagiarized recipes, or unsafe food-handling recommendations are strictly prohibited and subject to removal.
             </p>
           </section>
 
@@ -115,7 +115,7 @@ export default function TermsPage() {
               5. Limitation of Liability &amp; Warranty Disclaimer
             </h2>
             <p>
-              All recipes, cooking clips, substitution tables, and culinary guides on CookReel are provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind, either express or implied. To the fullest extent permitted by applicable law, CookReel Culinary Media and its editors (Marcus Vance and Elena Rostova) shall not be liable for any direct, indirect, incidental, or consequential damages arising from kitchen accidents, foodborne illness, allergic reactions, or reliance on nutritional estimates.
+              All recipes, cooking clips, substitution tables, and culinary guides on CookReel are provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis without warranties of any kind, either express or implied. To the fullest extent permitted by applicable law, CookReel Editorial shall not be liable for any direct, indirect, incidental, or consequential damages arising from kitchen accidents, foodborne illness, allergic reactions, or reliance on nutritional estimates.
             </p>
           </section>
 
@@ -124,7 +124,7 @@ export default function TermsPage() {
               6. Governing Law &amp; Intellectual Property
             </h2>
             <p>
-              These Terms &amp; Conditions are governed by and construed in accordance with the laws of the State of Delaware and applicable federal laws of the United States, without regard to conflict-of-law principles. You may print individual recipe cards from <strong>cookreel.com</strong> for personal, non-commercial home cooking use. For licensing or legal inquiries, contact{' '}
+              These Terms &amp; Conditions are governed by applicable international copyright and consumer protection laws in the operator&apos;s jurisdiction (Morocco) without prejudice to mandatory consumer protection rights in your country of residence. You may print individual recipe cards from <strong>cookreel.com</strong> for personal, non-commercial home cooking use. For licensing or legal inquiries, contact{' '}
               <a
                 href="mailto:editorial@cookreel.com"
                 className="text-amber-800 font-bold underline"

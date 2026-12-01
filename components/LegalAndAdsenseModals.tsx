@@ -92,37 +92,26 @@ export default function LegalAndAdsenseModals({
           {activeModal === 'about' && (
             <div className="space-y-4">
               <p className="text-xs font-mono text-amber-800">
-                ESTABLISHED 2016 · SHORT-FORM CULINARY VIDEO & TEST KITCHEN
+                LAUNCHED NOVEMBER 2026 · COOKREEL EDITORIAL
               </p>
               <h4 className="text-lg font-bold text-slate-900">
-                Our Mission: Simplifying Home Cooking Through Short-Form Video &
-                Food Science
+                Our Mission: Practical Home Cooking With Dual Metric &amp; US Customary Guides
               </h4>
               <p>
-                CookReel.com was founded on a simple culinary conviction: great
-                cooking should be visual, dependable, and accessible on a busy
-                schedule. Originally featured by Trend Hunter as a pioneer in
-                video-based recipes, our platform pairs concise step-by-step
-                video reels with thorough culinary guides.
+                CookReel (cookreel.com) is an independent digital culinary publication combining structured recipe cards, dual Metric and US Customary weights, 1:1 ingredient substitution tables, and official USDA food safety references.
               </p>
               <h5 className="text-sm font-bold text-slate-900 pt-2">
-                Our Test Kitchen & Editorial Standards
+                Our Editorial Standards
               </h5>
               <ul className="list-disc pl-5 space-y-2">
                 <li>
-                  100% Kitchen-Tested: Every recipe across our 4 core
-                  departments (Quick & Easy, Healthy & Diet, Desserts & Baking,
-                  and Kitchen Hacks) is tested at least three times with
-                  gram-accurate measurements.
+                  Dual Measurements &amp; USDA Safety: Every recipe across our 4 core departments (Quick &amp; Easy, Healthy &amp; Diet, Desserts &amp; Baking, and Kitchen Hacks) includes gram/ounce weights and USDA safe minimum internal temperatures.
                 </li>
                 <li>
-                  Original Visual Media: All step-by-step photography and HD MP4
-                  video reels are produced in-house in our culinary studio.
+                  Transparent Visual Media: Our visual library combines digital assets with AI-assisted culinary illustrations and short motion technique clips created for visual reference.
                 </li>
                 <li>
-                  Verified Ingredient Substitutions: Every article includes a
-                  dedicated substitution chart and storage guide so readers
-                  never waste groceries.
+                  Verified Ingredient Substitutions: Every article includes a dedicated substitution chart and storage guide so readers never waste groceries.
                 </li>
               </ul>
             </div>
@@ -132,28 +121,26 @@ export default function LegalAndAdsenseModals({
           {activeModal === 'contact' && (
             <div className="space-y-5">
               <p>
-                We welcome recipe questions from home cooks, press inquiries,
-                and culinary brand sponsorship requests. Our editorial team
-                responds within 24 business hours.
+                We welcome recipe questions from home cooks, measurement inquiries, and editorial feedback. Our editorial team responds within 24–48 business hours.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-lg bg-[#FAF9F6] border border-slate-200 text-xs font-mono">
                 <div>
-                  <div className="text-slate-500">Editorial & Recipes</div>
+                  <div className="text-slate-500">Editorial &amp; Recipes</div>
                   <div className="font-bold text-slate-900 mt-0.5">
                     editorial@cookreel.com
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Partnerships & Media</div>
+                  <div className="text-slate-500">Publisher</div>
                   <div className="font-bold text-slate-900 mt-0.5">
-                    partners@cookreel.com
+                    CookReel Editorial
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500">Test Kitchen Studio</div>
+                  <div className="text-slate-500">Domain</div>
                   <div className="font-bold text-slate-900 mt-0.5">
-                    CookReel Culinary Media
+                    https://cookreel.com
                   </div>
                 </div>
               </div>

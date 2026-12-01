@@ -1,13 +1,16 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
-const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: false,
-  },
+export default function createNextConfig(phase: string): NextConfig {
+  const nextConfig: NextConfig = {
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+    reactStrictMode: true,
+    eslint: {
+      ignoreDuringBuilds: true,
+    },
+    typescript: {
+      ignoreBuildErrors: false,
+    },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200],
@@ -146,18 +149,70 @@ const nextConfig: NextConfig = {
         destination: '/videos',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.cookreel.com',
+          },
+        ],
+        destination: 'https://cookreel.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-maple-mustard-glazed-salmon-roasted-brussels-sprouts',
+        destination: '/recipes/maple-dijon-glazed-salmon-and-crispy-brussels-sprouts-skillet',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-herb-butter-turkey-or-chicken-cutlets-cranberry-pan-sauce',
+        destination: '/recipes/pan-seared-herb-butter-turkey-cutlets-with-cranberry-shallot-jus',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-creamy-roasted-butternut-squash-sage-parmesan-pasta',
+        destination: '/recipes/creamy-roasted-butternut-squash-crispy-sage-parmesan-pasta',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-keto-rosemary-garlic-butter-steak-bites-mushrooms',
+        destination: '/recipes/rosemary-garlic-butter-steak-bites-and-caramelized-mushrooms',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-thanksgiving-leftover-turkey-cranberry-brie-skillet-melt',
+        destination: '/recipes/crispy-roasted-turkey-melted-brie-and-cranberry-sourdough-panini',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-high-protein-white-bean-kale-roasted-garlic-soup',
+        destination: '/recipes/tuscan-white-bean-lacinato-kale-and-parmesan-broth-soup',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-spiced-cinnamon-apple-pecan-skillet-crisp-no-mixer',
+        destination: '/recipes/warm-cinnamon-honeycrisp-apple-and-toasted-pecan-skillet-crisp',
+        permanent: true,
+      },
+      {
+        source: '/recipes/november-sheet-pan-honey-thyme-chicken-thighs-sweet-potatoes',
+        destination: '/recipes/sheet-pan-honey-thyme-chicken-thighs-and-roasted-sweet-potatoes',
+        permanent: true,
+      },
     ];
   },
   output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, { dev }) => {
-    if (dev && process.env.DISABLE_HMR === 'true') {
-      config.watchOptions = {
-        ignored: /.*/,
-      };
-    }
-    return config;
-  },
-};
+      if (dev && process.env.DISABLE_HMR === 'true') {
+        config.watchOptions = {
+          ignored: /.*/,
+        };
+      }
+      return config;
+    },
+  };
 
-export default nextConfig;
+  return nextConfig;
+}

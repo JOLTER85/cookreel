@@ -41,7 +41,12 @@ export interface CookReelDatabase {
   recipes: CulinaryRecipe[];
   reviews: RecipeReview[];
   orders: KitchenOrder[];
-  subscribers: { email: string; subscribedAt: string }[];
+  subscribers: {
+    email: string;
+    subscribedAt: string;
+    status?: 'pending_double_opt_in' | 'confirmed';
+    confirmationToken?: string;
+  }[];
   inquiries: ContactInquiry[];
 }
 
@@ -87,8 +92,8 @@ function normalizeRecipes(rawRecipes: unknown): CulinaryRecipe[] {
 
 function getWritableDbPath(): string | null {
   const candidates = [
-    path.resolve(process.cwd(), 'data', 'cookreel-db-v8.json'),
-    path.resolve(os.tmpdir(), 'cookreel-db-v8.json'),
+    path.resolve(process.cwd(), 'data', 'cookreel-db-v9.json'),
+    path.resolve(os.tmpdir(), 'cookreel-db-v9.json'),
   ];
 
   for (const filePath of candidates) {

@@ -154,7 +154,7 @@ export function TurnstileVerificationWidget({
           <p className="text-[11px] text-stone-500">
             {siteKey
               ? 'Cloudflare Turnstile Bot Protection'
-              : 'Cloudflare Turnstile-Compatible Session Verification'}
+              : 'Interactive Anti-Spam Session Check'}
           </p>
         </div>
       </div>
@@ -170,7 +170,7 @@ export function TurnstileVerificationWidget({
         </button>
         <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-stone-500 border-l border-stone-200 pl-2.5">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-          <span>Turnstile</span>
+          <span>{siteKey ? 'Turnstile' : 'Anti-Spam'}</span>
         </div>
       </div>
     </div>

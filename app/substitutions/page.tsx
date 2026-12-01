@@ -57,17 +57,16 @@ export default function SubstitutionsPage() {
           'Exact gram-for-gram culinary ratios for swapping missing heavy cream, buttermilk, eggs, cake flour, fresh herbs, cooking fats, and wine deglazers.',
         image: [ogImg],
         author: {
-          '@type': 'Person',
-          name: 'Elena Rostova',
-          jobTitle: 'Senior Recipe Developer & Food Science Editor',
-          url: `${SITE_ORIGIN}/about#elena-rostova`,
+          '@type': 'Organization',
+          name: 'CookReel Editorial',
+          url: `${SITE_ORIGIN}/about`,
         },
         publisher: {
           '@type': 'Organization',
           name: 'CookReel',
           url: SITE_ORIGIN,
         },
-        datePublished: '2026-11-15',
+        datePublished: '2026-11-24',
         dateModified: '2026-11-28',
       },
       {

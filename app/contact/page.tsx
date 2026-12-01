@@ -4,21 +4,39 @@ import Link from 'next/link';
 import { ChevronRight, Mail } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
 import ContactFormClient from '@/components/ContactFormClient';
+import { SITE_ORIGIN } from '@/lib/cookreel-data';
+
+const ogImg = `${SITE_ORIGIN}/images/hero_cookreel_studio_1795527112508.jpg`;
 
 export const metadata: Metadata = {
   title: 'Contact Us — Culinary Editorial Desk & Recipe Inquiries | CookReel',
   description:
-    'Contact CookReel culinary editors Marcus Vance and Elena Rostova for recipe questions, 1:1 ingredient substitution help, editorial corrections, or GDPR/DMCA inquiries.',
+    'Contact CookReel Editorial for recipe questions, 1:1 ingredient substitution help, measurement corrections, or GDPR/DMCA inquiries.',
   alternates: {
     canonical: 'https://cookreel.com/contact',
   },
   openGraph: {
     title: 'Contact Us — Culinary Editorial Desk & Recipe Inquiries | CookReel',
     description:
-      'Get in touch with CookReel culinary editors Marcus Vance and Elena Rostova for recipe questions, ingredient substitutions, or editorial feedback.',
+      'Get in touch with CookReel Editorial for recipe questions, ingredient substitutions, or editorial feedback.',
     url: 'https://cookreel.com/contact',
     siteName: 'CookReel',
     type: 'website',
+    images: [
+      {
+        url: ogImg,
+        width: 1200,
+        height: 630,
+        alt: 'Contact CookReel Editorial Desk',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact Us — Culinary Editorial Desk & Recipe Inquiries | CookReel',
+    description:
+      'Get in touch with CookReel Editorial for recipe questions, ingredient substitutions, or editorial feedback.',
+    images: [ogImg],
   },
 };
 
@@ -46,12 +64,10 @@ export default function ContactPage() {
               <span>CookReel Editorial Desk</span>
             </span>
             <h1 className="font-serif text-3xl font-bold text-slate-900 mb-2">
-              Contact the CookReel Culinary Team
+              Contact CookReel Editorial
             </h1>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Have a question for Executive Culinary Director{' '}
-              <strong className="text-slate-900">Marcus Vance</strong> or Food Science Editor{' '}
-              <strong className="text-slate-900">Elena Rostova</strong> about a recipe step, gram-to-cup conversion, 1:1 ingredient substitution, or editorial correction? Email us directly at{' '}
+              Have a question for <strong className="text-slate-900">CookReel Editorial</strong> about a recipe step, gram-to-cup conversion, 1:1 ingredient substitution, or editorial correction? Email us directly at{' '}
               <a
                 href="mailto:editorial@cookreel.com"
                 className="font-bold text-amber-800 underline"

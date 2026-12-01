@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: 'CookReel – Step-by-Step Video Recipes & Culinary Guides',
   description:
-    'Step-by-step video recipes, 15-minute weeknight dinners, keto & high-protein meal guides, USDA safe cooking temperatures, and 1:1 ingredient substitutions by Marcus Vance & Elena Rostova.',
+    'Step-by-step video recipes, 15-minute weeknight dinners, keto & high-protein meal guides, USDA safe cooking temperatures, and 1:1 ingredient substitutions by CookReel Editorial.',
   alternates: {
     canonical: 'https://cookreel.com',
   },

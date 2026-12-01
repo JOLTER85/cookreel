@@ -65,7 +65,7 @@ export function QaKnowledgeBaseClient() {
     }
 
     if (!turnstileToken) {
-      setFormError('Please complete the Turnstile human verification check.');
+      setFormError('Please complete the anti-spam human verification check.');
       return;
     }
 
@@ -90,7 +90,7 @@ export function QaKnowledgeBaseClient() {
       questionEn: questionText.trim(),
       shortAnswerEn:
         answerText.trim() ||
-        'Submitted to Elena Rostova & Marcus Vance for kitchen verification. Always verify safe internal cooking temperatures with a calibrated digital thermometer (74°C / 165°F for poultry and leftovers; 63°C / 145°F for fish and whole cuts).',
+        'Submitted to CookReel Editorial for review. Always verify safe internal cooking temperatures with a calibrated digital thermometer (74°C / 165°F for poultry and leftovers; 63°C / 145°F for fish and whole cuts).',
       detailedStepsEn: [
         'Pre-measure ingredients and bring proteins out of the refrigerator 15 minutes before searing for even cooking.',
         'Store cooked meal-prep portions in airtight glass containers at or below 4°C (40°F) within 90 minutes of cooking.',

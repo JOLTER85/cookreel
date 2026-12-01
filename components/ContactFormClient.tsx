@@ -66,7 +66,7 @@ export default function ContactFormClient() {
       } else {
         setStatus({
           type: 'success',
-          text: `Thank you! Your message (Ref: ${data.inquiryId}) has been received by Marcus Vance & Elena Rostova at the CookReel Editorial Desk.`,
+          text: `Thank you! Your message (Ref: ${data.inquiryId}) has been received by the CookReel Editorial Desk.`,
         });
         setName('');
         setEmail('');
@@ -173,7 +173,7 @@ export default function ContactFormClient() {
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="How can Marcus Vance, Elena Rostova, and the CookReel Editorial Desk help you?"
+            placeholder="How can the CookReel Editorial Desk help you?"
             className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-amber-800"
           />
         </div>

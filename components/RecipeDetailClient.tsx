@@ -594,29 +594,29 @@ export function RecipeDetailClient({
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
                 <Play className="w-4 h-4" />
                 <span>
-                  2. Step-by-Step Visuals{' '}
+                  2. Visual Reference Gallery{' '}
                   {recipe.videoUrl
-                    ? `(${recipe.videoDuration || '0:12'} Visual Technique Clip + 3-Stage Process Gallery)`
-                    : '(3-Stage Process Illustration Gallery)'}
+                    ? `(${recipe.videoDuration || '0:12'} Visual Technique Clip + Illustrated Reference Gallery)`
+                    : '(AI-Assisted Culinary Illustrations)'}
                 </span>
               </div>
               <span className="text-xs text-slate-500 font-mono">
-                3 Distinct Cooking Stages
+                Visual Reference Gallery ({recipe.stepGalleryImages.length} Views)
               </span>
             </div>
 
             <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-xs text-slate-600 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <strong className="text-slate-800 font-bold">
-                  Editorial Testing &amp; Visual Media Disclosure:
+                  Editorial &amp; Visual Media Disclosure:
                 </strong>{' '}
-                All ingredient weights, cooking times, and USDA internal temperatures are kitchen-tested and verified by {authorProfile.name}. Step photographs and short motion clips include AI-assisted culinary illustrations produced to demonstrate each stage clearly.
+                Recipe measurements, gram-to-cup conversions, and USDA safe minimum internal temperatures are compiled and verified by {authorProfile.name}. Dish images and short motion technique clips include AI-assisted culinary illustrations created for visual reference.
               </div>
               <Link
                 href="/about#editorial-testing-disclosure"
                 className="text-amber-800 font-bold hover:underline shrink-0"
               >
-                Testing Standards →
+                Editorial Standards →
               </Link>
             </div>
 
@@ -729,7 +729,7 @@ export function RecipeDetailClient({
                   >
                     <Image
                       src={imgSrc}
-                      alt={`${recipe.titleEn} - Stage ${i + 1}`}
+                      alt={`${recipe.titleEn} - Visual Reference ${i + 1}`}
                       fill
                       sizes="(max-width: 768px) 80vw, (max-width: 1200px) 33vw, 25vw"
                       referrerPolicy="no-referrer"
@@ -738,10 +738,10 @@ export function RecipeDetailClient({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="relative z-10 text-white">
                       <span className="inline-block px-2 py-0.5 rounded bg-amber-600 text-[10px] font-mono uppercase font-bold mb-1">
-                        Stage {i + 1} of {recipe.stepGalleryImages.length}
+                        Visual Reference {i + 1} of {recipe.stepGalleryImages.length}
                       </span>
                       <p className="text-xs font-semibold leading-snug">
-                        {recipe.stepsEn[i]?.title || 'Plating & Finishing'}
+                        {recipe.stepsEn[i]?.title || 'Plating & Presentation Reference'}
                       </p>
                     </div>
                   </div>
@@ -1174,10 +1174,10 @@ export function RecipeDetailClient({
               <div className="space-y-2.5 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded bg-amber-800 text-white text-[11px] font-mono uppercase tracking-wider font-bold">
-                    Recipe Author &amp; Kitchen Verification
+                    Editorial Attribution &amp; Standards
                   </span>
                   <span className="text-xs font-mono text-slate-500">
-                    Published: November 15, 2026 · Last Updated: November 28, 2026
+                    Published: November 24, 2026 · Last Updated: November 28, 2026
                   </span>
                 </div>
                 <h3 className="font-serif text-xl font-bold text-slate-900">
@@ -1193,7 +1193,7 @@ export function RecipeDetailClient({
                   {authorProfile.bioEn}
                 </p>
                 <p className="text-xs text-slate-500 leading-relaxed pt-1 border-t border-slate-200/80">
-                  <strong className="text-slate-700">Testing Protocol:</strong>{' '}
+                  <strong className="text-slate-700">Editorial Methodology:</strong>{' '}
                   {authorProfile.testingProtocolEn}
                 </p>
               </div>
@@ -1202,13 +1202,13 @@ export function RecipeDetailClient({
                   href="/about"
                   className="px-4 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-amber-800 text-xs font-bold text-slate-800 transition-colors text-center"
                 >
-                  Meet Our Culinary Team →
+                  About CookReel Editorial →
                 </Link>
                 <Link
                   href="/contact"
                   className="px-4 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-900 transition-colors text-center"
                 >
-                  Ask the Author a Question
+                  Contact Editorial Desk
                 </Link>
               </div>
             </div>

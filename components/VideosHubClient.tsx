@@ -108,17 +108,25 @@ export function VideosHubClient({
             </span>
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
-            {isMainOverviewClip
-              ? 'CookReel Studio — Step-by-Step Visual Technique Reel'
-              : activeVideoRecipe.titleEn}
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Video Recipes
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-base leading-relaxed">
-            {isMainOverviewClip
-              ? 'Explore our short-form 12-second visual technique clips demonstrating cast-iron pan searing, garlic herb butter basting, pasta emulsification, and cupcake piping—each paired with a kitchen-tested recipe guide, metric & US weights, 1:1 ingredient substitutions, and USDA safe cooking temperatures.'
-              : activeVideoRecipe.subtitleEn}
-          </p>
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">
+              Now Playing Clip:
+            </div>
+            <h2 className="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
+              {isMainOverviewClip
+                ? 'CookReel Studio — Step-by-Step Visual Technique Reel'
+                : activeVideoRecipe.titleEn}
+            </h2>
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              {isMainOverviewClip
+                ? 'Explore our short-form 12-second visual technique clips demonstrating cast-iron pan searing, garlic herb butter basting, pasta emulsification, and cupcake piping—each paired with a full recipe guide, metric & US weights, 1:1 ingredient substitutions, and USDA safe cooking temperatures.'
+                : activeVideoRecipe.subtitleEn}
+            </p>
+          </div>
 
           {!isMainOverviewClip && (
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 pt-1">
@@ -247,19 +255,19 @@ export function VideosHubClient({
         </div>
       </div>
 
-      {/* Transparent Visual Media & Recipe Testing Disclosure */}
+      {/* Transparent Visual Media & Recipe Standards Disclosure */}
       <div className="mb-10 p-4 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-slate-700 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <strong className="text-amber-950 font-bold">
-            Editorial Testing &amp; Visual Media Disclosure:{' '}
+            Editorial &amp; Visual Media Disclosure:{' '}
           </strong>
-          All {videoRecipes.length + illustratedRecipes.length} recipes on CookReel feature kitchen-tested ingredient weights, cooking times, and USDA-verified internal temperatures developed by Marcus Vance and Elena Rostova. We only embed video players on the {videoRecipes.length} recipes with an exact matching visual technique clip; our remaining {illustratedRecipes.length} recipes are clearly labeled as Step-by-Step Illustrated Guides. Visual media across the site includes AI-assisted culinary illustrations created to demonstrate plating and texture.
+          All {videoRecipes.length + illustratedRecipes.length} recipes on CookReel are compiled by CookReel Editorial with dual Metric &amp; US Customary weights, USDA FoodData Central nutritional estimates, and USDA FSIS internal temperature guidelines. We only embed video players on the {videoRecipes.length} recipes with an exact matching visual clip; our remaining {illustratedRecipes.length} recipes are clearly labeled as Step-by-Step Illustrated Guides. Visual media across the site includes AI-assisted culinary illustrations.
         </div>
         <Link
           href="/about#editorial-testing-disclosure"
           className="text-amber-900 font-bold underline shrink-0 hover:text-amber-700"
         >
-          Read Testing Standards →
+          Read Editorial Policy →
         </Link>
       </div>
 

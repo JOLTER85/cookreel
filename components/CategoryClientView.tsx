@@ -121,7 +121,7 @@ export function CategoryClientView({
                 <span>{category.labelEn} — Culinary Technique &amp; Ingredient Guide</span>
               </div>
               <span className="text-xs font-mono text-slate-500">
-                Curated by Marcus Vance &amp; Elena Rostova · Updated Nov 28, 2026
+                Curated by CookReel Editorial · Updated Nov 28, 2026
               </span>
             </div>
 

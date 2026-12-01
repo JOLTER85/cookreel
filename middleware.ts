@@ -6,14 +6,22 @@ export function middleware(req: NextRequest) {
   const hostname = rawHost.split(':')[0].toLowerCase();
   const pathname = req.nextUrl.pathname;
 
-  // 1. Permanent 301 Redirect from http(s)://tv.cookreel.com/ and http(s)://tv.cookreel.com/today (and any tv.cookreel.com path) to the Homepage
+  // 1. Permanent 301 Redirect from www.cookreel.com to canonical https://cookreel.com
+  if (hostname === 'www.cookreel.com') {
+    const targetUrl = `https://cookreel.com${pathname}${req.nextUrl.search}`;
+    return NextResponse.redirect(targetUrl, {
+      status: 301,
+    });
+  }
+
+  // 2. Permanent 301 Redirect from http(s)://tv.cookreel.com/ and http(s)://tv.cookreel.com/today (and any tv.cookreel.com path) to the Homepage
   if (hostname === 'tv.cookreel.com') {
     return NextResponse.redirect('https://cookreel.com/', {
       status: 301,
     });
   }
 
-  // 2. Permanent 301 Redirect for /today, /tv, and /tv/today on main domain directly to the Homepage (/)
+  // 3. Permanent 301 Redirect for /today, /tv, and /tv/today on main domain directly to the Homepage (/)
   if (
     pathname === '/today' ||
     pathname.startsWith('/today/') ||

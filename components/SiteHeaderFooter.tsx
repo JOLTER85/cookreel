@@ -14,6 +14,7 @@ import {
   Clock,
   ChevronRight,
   Film,
+  Globe,
 } from 'lucide-react';
 import {
   SITE_ARCHITECTURE,
@@ -97,6 +98,21 @@ export function SiteHeader({
               </Link>
             );
           })}
+          <Link
+            href="/world-cuisines"
+            className={`px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap ${
+              activePath === '/world-cuisines'
+                ? 'bg-amber-800 text-white shadow-sm'
+                : 'hover:text-amber-800 hover:bg-amber-50/70'
+            }`}
+          >
+            <Globe
+              className={`w-3.5 h-3.5 ${
+                activePath === '/world-cuisines' ? 'text-white' : 'text-amber-800'
+              }`}
+            />
+            <span>World Cuisines Blog</span>
+          </Link>
           <Link
             href={substitutionsSlug}
             className={`px-2.5 py-2 rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap ${
@@ -351,6 +367,16 @@ export function SiteHeader({
             );
           })}
           <Link
+            href="/world-cuisines"
+            className={`px-3 py-1.5 rounded-lg transition-colors ${
+              activePath === '/world-cuisines'
+                ? 'bg-amber-800 text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`}
+          >
+            World Cuisines Blog
+          </Link>
+          <Link
             href={substitutionsSlug}
             className={`px-3 py-1.5 rounded-lg transition-colors ${
               activePath === substitutionsSlug
@@ -431,7 +457,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="text-xs text-slate-600 leading-relaxed max-w-md mb-4">
-              CookReel is an independent culinary publication offering step-by-step recipe guides, visual technique clips, 1:1 ingredient substitutions, and USDA-aligned food safety references developed by Marcus Vance and Elena Rostova.
+              CookReel is an independent digital culinary publication offering step-by-step recipe guides, visual technique clips, 1:1 ingredient substitutions, and USDA-aligned food safety references curated by CookReel Editorial.
             </p>
             <div className="rounded-lg border border-slate-200 bg-[#FAF9F6] p-3 text-[11px] text-slate-700 leading-relaxed mb-4">
               <strong className="text-slate-900">
@@ -474,6 +500,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/world-cuisines"
+                  className="hover:text-amber-950 transition-colors text-amber-800 font-semibold"
+                >
+                  Famous World Cuisines Blog
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/substitutions"
@@ -598,7 +632,7 @@ export function SiteFooter() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>
-            © {new Date().getFullYear()} CookReel. All rights reserved. Recipes developed and verified by Marcus Vance &amp; Elena Rostova.
+            © {new Date().getFullYear()} CookReel (cookreel.com). All rights reserved. Published by CookReel Editorial.
           </p>
           <div className="flex items-center gap-2 text-[11px] text-slate-600">
             <ShieldCheck className="w-4 h-4 text-emerald-700" />

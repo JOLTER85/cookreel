@@ -79,7 +79,7 @@ export default function QaPage() {
               Cooking &amp; Food Preparation Q&amp;A Knowledge Base
             </h1>
             <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
-              Practical answers to 36 everyday cooking, meal-prep storage, Air Fryer troubleshooting, baking substitutions, and official USDA safe minimum internal temperature questions—featuring 20 popular home-kitchen questions curated by Marcus Vance and Elena Rostova.
+              Practical answers to 36 everyday cooking, meal-prep storage, Air Fryer troubleshooting, baking substitutions, and official USDA safe minimum internal temperature questions—featuring 20 popular home-kitchen questions curated by CookReel Editorial.
             </p>
           </div>
         </div>

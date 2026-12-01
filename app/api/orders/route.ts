@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    // 1. Handle Newsletter / Meal-Prep Playbook Subscription
+    // 1. Handle Newsletter / Meal-Prep Playbook Subscription (Double Opt-In)
     if (body.type === 'subscribe') {
       const email = sanitizeText(body.email, 120);
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -21,20 +21,30 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
       }
+      if (!body.privacyAccepted) {
+        return NextResponse.json(
+          { error: 'Please accept the Privacy Policy to subscribe.' },
+          { status: 400 }
+        );
+      }
       const db = readDatabase();
-      if (
-        !db.subscribers.some(
-          (s) => s.email.toLowerCase() === email.toLowerCase()
-        )
-      ) {
+      const confirmationToken = `doi_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      const existing = db.subscribers.find(
+        (s) => s.email.toLowerCase() === email.toLowerCase()
+      );
+      if (!existing) {
         db.subscribers.push({
           email,
           subscribedAt: new Date().toISOString(),
+          status: 'pending_double_opt_in',
+          confirmationToken,
         });
         writeDatabase(db);
       }
       return NextResponse.json({
         subscribed: true,
+        doubleOptInPending: true,
+        status: 'pending_double_opt_in',
         totalSubscribers: db.subscribers.length,
       });
     }

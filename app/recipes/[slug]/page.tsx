@@ -107,13 +107,12 @@ export default async function RecipePage({
       ),
     ],
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: authorProfile.name,
-      jobTitle: authorProfile.roleEn,
       description: authorProfile.credentialsEn,
-      url: `${SITE_ORIGIN}/about#${authorProfile.slug}`,
+      url: `${SITE_ORIGIN}/about`,
     },
-    datePublished: '2026-11-15',
+    datePublished: '2026-11-24',
     dateModified: '2026-11-28',
     prepTime: `PT${recipe.prepMinutes}M`,
     cookTime: `PT${recipe.cookMinutes}M`,
@@ -147,7 +146,7 @@ export default async function RecipePage({
       description: recipe.subtitleEn,
       thumbnailUrl: [fullImageUrl],
       contentUrl: `${SITE_ORIGIN}${recipe.videoUrl}`,
-      uploadDate: '2026-11-15T08:00:00Z',
+      uploadDate: '2026-11-24T08:00:00Z',
       duration: 'PT12S',
     };
   }

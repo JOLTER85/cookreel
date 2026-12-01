@@ -25,7 +25,7 @@ export async function GET() {
       <video:description>${escapeXml('Short-form 12-second culinary technique clips demonstrating cast-iron pan searing, butter basting, pasta emulsification, and cupcake piping on CookReel.')}</video:description>
       <video:content_loc>${escapeXml(`${SITE_ORIGIN}${HERO_FEATURED_VIDEO_URL}`)}</video:content_loc>
       <video:duration>12</video:duration>
-      <video:publication_date>2026-11-15T08:00:00Z</video:publication_date>
+      <video:publication_date>2026-11-24T08:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>`,
     ...videoRecipes.map(
@@ -35,7 +35,7 @@ export async function GET() {
       <video:description>${escapeXml(r.subtitleEn)}</video:description>
       <video:content_loc>${escapeXml(`${SITE_ORIGIN}${r.videoUrl}`)}</video:content_loc>
       <video:duration>12</video:duration>
-      <video:publication_date>2026-11-15T08:00:00Z</video:publication_date>
+      <video:publication_date>2026-11-24T08:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>`
     ),
@@ -52,7 +52,7 @@ export async function GET() {
       <video:description>${escapeXml(r.subtitleEn)}</video:description>
       <video:content_loc>${escapeXml(`${SITE_ORIGIN}${r.videoUrl}`)}</video:content_loc>
       <video:duration>12</video:duration>
-      <video:publication_date>2026-11-15T08:00:00Z</video:publication_date>
+      <video:publication_date>2026-11-24T08:00:00Z</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>`

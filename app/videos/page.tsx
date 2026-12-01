@@ -67,7 +67,7 @@ export default function VideosHubPage() {
           description: recipe.subtitleEn,
           thumbnailUrl: [`${SITE_ORIGIN}${recipe.image}`],
           contentUrl: `${SITE_ORIGIN}${recipe.videoUrl}`,
-          uploadDate: '2026-11-15T08:00:00Z',
+          uploadDate: '2026-11-24T08:00:00Z',
           duration: 'PT12S',
         },
       })),

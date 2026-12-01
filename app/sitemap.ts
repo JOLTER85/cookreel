@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: `${SITE_ORIGIN}${featuredSalmonRecipe.image}`,
           content_loc: `${SITE_ORIGIN}${featuredSalmonRecipe.videoUrl}`,
           duration: 12,
-          publication_date: '2026-11-15T08:00:00Z',
+          publication_date: '2026-11-24T08:00:00Z',
           family_friendly: 'yes',
         },
       ],
@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: heroThumb,
           content_loc: `${SITE_ORIGIN}${HERO_FEATURED_VIDEO_URL}`,
           duration: 12,
-          publication_date: '2026-11-15T08:00:00Z',
+          publication_date: '2026-11-24T08:00:00Z',
           family_friendly: 'yes',
         },
         ...videoRecipes.map((recipe) => ({
@@ -56,9 +56,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: `${SITE_ORIGIN}${recipe.image}`,
           content_loc: `${SITE_ORIGIN}${recipe.videoUrl}`,
           duration: 12,
-          publication_date: '2026-11-15T08:00:00Z',
+          publication_date: '2026-11-24T08:00:00Z',
           family_friendly: 'yes' as const,
         })),
+      ],
+    },
+    {
+      url: `${SITE_ORIGIN}/world-cuisines`,
+      lastModified: new Date('2026-11-30T08:00:00Z'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [
+        `${SITE_ORIGIN}/images/recipe_mediterranean_shakshuka_1795529480892.jpg`,
       ],
     },
     {
@@ -126,7 +135,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: `${SITE_ORIGIN}${recipe.image}`,
           content_loc: `${SITE_ORIGIN}${recipe.videoUrl}`,
           duration: 12,
-          publication_date: '2026-11-15T08:00:00Z',
+          publication_date: '2026-11-24T08:00:00Z',
           family_friendly: 'yes',
         },
       ];
