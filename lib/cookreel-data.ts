@@ -253,7 +253,7 @@ export const SITE_ARCHITECTURE: CategoryArchitecture[] = [
       'ultimate-kitchen-ingredient-substitutes-and-cast-iron-meal-prep-guide',
       '60-minute-sunday-meal-prep-guide-5-high-protein-lunches',
       'ultimate-freezer-meal-prep-guide-how-to-freeze-and-thaw-cooked-food',
-      'essential-cooking-temperatures-pan-deglazing-and-herb-storage-guide',
+      'essential-cooking-tips-internal-meat-temperatures-pan-deglazing-herb-storage',
     ],
     subcategories: [
       {
@@ -1161,100 +1161,144 @@ export const COOKREEL_RECIPES: CulinaryRecipe[] = [
     titleEn:
       'Essential Cooking Tips: USDA Safe Meat Temperatures, Pan Deglazing & Herb Storage',
     subtitleEn:
-      'Master foundational kitchen techniques: the water-drop skillet preheat test, official USDA internal cooking temperatures, pan deglazing, and storing fresh herbs.',
-    wordCount: 1190,
+      'Master foundational kitchen techniques: the Leidenfrost water-drop skillet preheat test, official USDA internal meat temperatures, 60-second French pan sauce deglazing, and storing fresh herbs for 14 days.',
+    wordCount: 1580,
+    targetKeywordEn: 'USDA internal meat temperatures pan deglazing herb storage',
+    shortVideoConceptEn:
+      'Testing a preheated cast-iron skillet with a dancing water droplet, searing chicken cutlets to 74°C (165°F), deglazing browned fond with savory stock and lemon, and swirling in cold butter.',
     introParagraphsEn: [
-      'Consistent home cooking relies on three simple habits: preheating your skillet properly before adding oil, using a digital food thermometer to verify safe internal temperatures, and controlling moisture when storing fresh produce.',
-      'This guide covers the Leidenfrost water-drop test for stainless-steel and cast-iron pans, official USDA safe minimum internal temperature targets, 60-second pan sauce deglazing, and how to keep parsley, cilantro, and basil fresh.',
+      'Consistent, restaurant-quality home cooking relies on four foundational habits: preheating your skillet properly before adding oil or protein, verifying internal doneness with a calibrated digital food thermometer, transforming browned skillet fond into a 60-second emulsified pan sauce, and controlling moisture when storing fresh herbs.',
+      'This comprehensive CookReel handbook—complete with a step-by-step Pan-Seared Herb Chicken Cutlet & Lemon-Butter Pan Jus master recipe below—walks you through the Leidenfrost water-drop test for stainless-steel and cast-iron skillets, official USDA FSIS safe minimum internal temperature targets, alcohol-free pan deglazing ratios, and the exact stem-hydration vs. countertop storage rules for parsley, cilantro, dill, mint, rosemary, thyme, and basil.',
+      'You will also find direct links to our most popular skillet, steak, salmon, and poultry recipes so you can put each technique into practice tonight.',
     ],
     whyThisWorksEn: [
-      'Preheating dry stainless steel or cast iron prevents proteins from sticking.',
-      'Follows official USDA safe minimum internal temperature standards for poultry, meat, and fish.',
-      'Proper stem-water storage keeps fresh cilantro and parsley crisp for up to 10–14 days.',
+      'Preheating dry stainless steel or cast iron until a water droplet dances (Leidenfrost effect at ~193°C / 380°F) closes microscopic metal pores and prevents proteins from sticking.',
+      'Verifying official USDA safe minimum internal temperatures (74°C / 165°F for poultry, 71°C / 160°F for ground meat, 63°C / 145°F for whole steaks and salmon) guarantees both food safety and juicy texture.',
+      'Deglazing caramelized skillet fond with 120ml (1/2 cup) savory broth + 15ml (1 tbsp) lemon juice and finishing off-heat with 30g cold cubed butter creates a glossy French "monter au beurre" pan sauce in 60 seconds.',
+      'Separating soft water-loving herbs (parsley & cilantro upright in 2cm cold water in the fridge) from cold-sensitive basil (countertop at room temperature) extends herb freshness from 3 days to 14 days.',
     ],
     chefTipsEn: [
-      'Water-Drop Skillet Test: Heat a dry stainless-steel skillet over medium-high heat and flick a drop of water onto the surface. When the droplet glides smoothly like a bead without evaporating immediately, add your cooking oil and food.',
-      'USDA Safe Internal Temperature Chart: Cook all Poultry (chicken & turkey) to 74°C (165°F); Ground Beef/Pork to 71°C (160°F); Whole Cuts of Beef, Pork, Veal & Lamb to 63°C (145°F) with a 3-minute rest; and Fish/Salmon to 63°C (145°F).',
-      'Herb Storage: Trim 1cm off parsley or cilantro stems, place upright in a glass with 2cm cold water in the fridge, and keep fresh basil at room temperature out of direct sun.',
+      '1. The Leidenfrost Water-Drop Skillet Test: Heat a dry stainless-steel or seasoned cast-iron skillet over medium-high heat for 2.5 to 3 minutes, then flick 1/4 teaspoon of water onto the surface. If it sizzles and evaporates flatly, the pan is still too cool; when the droplet forms a single mercury-like ball that glides across the metal, add your oil and dry protein.',
+      '2. Official USDA Safe Internal Temperature Chart: Poultry (whole, breasts, thighs, ground chicken/turkey) = 74°C (165°F); Ground Beef, Pork & Lamb = 71°C (160°F); Whole Cuts of Beef, Pork, Veal & Lamb (steaks, chops, roasts) = 63°C (145°F) followed by a 3-minute rest; Salmon, Trout & Fin Fish = 63°C (145°F); Reheated Leftovers & Casseroles = 74°C (165°F).',
+      '3. The 60-Second Pan Deglazing Formula ("Monter au Beurre"): Pour off excess burnt grease leaving 1 tsp fat and the golden-brown fond. Pour in 120ml (1/2 cup) low-sodium broth + 15ml (1 tbsp) fresh lemon juice or vinegar at a brisk bubble while scraping with a flat wooden spatula. Remove from heat and whisk in 30g (2 tbsp) cold cubed unsalted butter until velvety.',
+      '4. Fresh Herb Storage Matrix (14-Day Method): Trim 1cm off stems of soft herbs (parsley, cilantro, dill, mint), stand upright in a mason jar with 2cm cold water, cover loosely with a produce bag, and refrigerate. Wrap woody herbs (rosemary, thyme, sage, oregano) in a slightly damp paper towel inside a zip-top bag in the crisper drawer. Keep fresh basil stems in water on the kitchen counter away from direct sun—refrigerator cold turns basil leaves black.',
     ],
     usdaSafetyNoteEn:
-      'Official USDA Minimum Internal Temperatures: Poultry 74°C (165°F) · Ground Meats 71°C (160°F) · Whole Beef/Pork/Lamb Cuts 63°C (145°F + 3-min rest) · Fin Fish 63°C (145°F) · Reheated Leftovers 74°C (165°F).',
+      'Official USDA Minimum Internal Temperatures: Poultry 74°C (165°F) · Ground Meats 71°C (160°F) · Whole Beef/Pork/Lamb Cuts 63°C (145°F + 3-min rest) · Fin Fish & Salmon 63°C (145°F) · Eggs 71°C (160°F) · Reheated Leftovers 74°C (165°F). Always insert thermometer probe horizontally into the thickest center away from bone.',
     substitutions: [
       {
-        originalEn: 'Dry White Wine (for Pan Deglazing)',
-        substituteEn: 'Low-Sodium Chicken Broth + 1 Tbsp Fresh Lemon Juice or White Wine Vinegar',
+        originalEn: 'Dry White Wine for Pan Deglazing (120ml / 1/2 cup)',
+        substituteEn: '105ml Low-Sodium Chicken or Vegetable Broth + 15ml (1 Tbsp) Fresh Lemon Juice or White Wine Vinegar',
         chefNoteEn:
-          'Lifts caramelized browned bits (fond) from the bottom of the skillet to build a quick pan sauce.',
+          'Provides both the liquid volume to dissolve caramelized fond and the tart acidity needed to balance rich butter emulsions without alcohol.',
       },
       {
-        originalEn: 'Flaky Kosher Salt vs. Fine Table Salt',
-        substituteEn: 'Use half the volume (50%) when substituting fine table salt for flaky kosher salt',
+        originalEn: 'Dry Red Wine for Beef/Steak Deglazing (120ml / 1/2 cup)',
+        substituteEn: '105ml Low-Sodium Beef Stock + 15ml (1 Tbsp) Balsamic or Red Wine Vinegar + 1/2 tsp Tomato Paste',
         chefNoteEn:
-          'Fine table salt packs much more densely by volume than coarse flaky salt.',
+          'Replicates the tannins, deep color, and savory acidity of Cabernet or Merlot in steak pan sauces.',
+      },
+      {
+        originalEn: 'Fresh Flat-Leaf Parsley, Thyme, or Rosemary (15g / 3 Tbsp chopped)',
+        substituteEn: '5g (1 Tbsp) Dried Herbs (3:1 Fresh-to-Dried Ratio)',
+        chefNoteEn:
+          'Add dried woody herbs (thyme, rosemary, oregano) early during pan simmering so they rehydrate; add fresh herbs off the heat at the end.',
+      },
+      {
+        originalEn: 'Flaky Kosher Salt (10g / 1 Tbsp)',
+        substituteEn: '5g (1.5 tsp) Fine Table Salt or Fine Sea Salt',
+        chefNoteEn:
+          'Fine table salt crystals pack twice as densely by volume as coarse Diamond Crystal kosher salt—always weigh in grams or halve the volume.',
       },
     ],
     faqs: [
       {
-        questionEn: 'Why does meat or fish stick to my skillet even when I use oil?',
+        questionEn: 'Why does meat, chicken, or fish stick to my skillet even when I use oil?',
         answerEn:
-          'Food sticks when the pan is too cold, the protein surface is wet, or you try to flip it before a crust forms. Pat food dry with paper towels, preheat the pan properly, and let the crust release naturally.',
+          'Proteins stick for three reasons: the skillet was not preheated before adding oil, the meat surface was wet with moisture, or you tried to flip the fillet before the Maillard crust finished forming. Pat proteins bone-dry with paper towels, preheat the pan until a water drop dances, add oil, and wait 3–4 minutes until the crust releases naturally.',
       },
       {
-        questionEn: 'How can I fix a soup or sauce that became too salty?',
+        questionEn: 'Where exactly should I insert a digital meat thermometer probe?',
         answerEn:
-          'Add unsalted broth or water to dilute the sodium concentration, swirl in a tablespoon of unsalted butter or cream, and finish with a squeeze of fresh lemon juice.',
+          'Insert the tip of a digital instant-read thermometer horizontally into the thickest center of the steak, chicken breast, or salmon fillet, making sure the probe tip does not touch bone, gristle, or the bottom of the hot cast-iron skillet.',
       },
       {
-        questionEn: 'How do I convert an oven recipe to an Air Fryer?',
+        questionEn: 'Why did my butter pan sauce separate and look greasy after deglazing?',
         answerEn:
-          'Reduce the conventional oven temperature by 15°C (25°F) and reduce the cooking time by about 20%, checking for doneness a few minutes early.',
+          'Butter emulsions break when boiled over high direct heat above 75°C (167°F). Always reduce your broth and lemon juice first, turn off the burner completely, and whisk in cold cubed butter off the heat so the milk solids stay emulsified.',
+      },
+      {
+        questionEn: 'Why do fresh basil leaves turn black in the refrigerator?',
+        answerEn:
+          'Basil is a tropical herb native to warm climates and suffers cell-wall chilling injury below 10°C (50°F). Trim basil stems and keep them in a glass of water on the kitchen counter at room temperature rather than inside the fridge.',
+      },
+      {
+        questionEn: 'Can I deglaze a seasoned cast-iron skillet with lemon juice or wine?',
+        answerEn:
+          'Yes! Brief 60-second deglazing with broth and a splash of lemon juice or wine in a well-seasoned cast-iron skillet is completely safe for the seasoning—just transfer the finished sauce to a serving dish promptly and rinse the warm pan with water.',
       },
     ],
     stepGalleryImages: [
       '/images/action_searing_skillet_butter_1795530068462.jpg',
-      '/images/hero_cookreel_studio_1795527112508.jpg',
+      '/images/recipe_lemon_herb_chicken_1795529480309.jpg',
       '/images/recipe_garlic_butter_steak_1795529483479.jpg',
     ],
     authorName: 'CookReel Editorial',
     authorRoleEn: 'Culinary Editorial Desk',
     prepMinutes: 10,
     cookMinutes: 15,
-    calories: 320,
-    proteinGrams: 34,
-    netCarbsGrams: 6,
+    calories: 345,
+    proteinGrams: 38,
+    netCarbsGrams: 4,
     image: '/images/action_searing_skillet_butter_1795530068462.jpg',
     gearItem: {
       id: 'gear-instant-thermometer',
-      nameEn: 'Waterproof Digital Instant-Read Food Thermometer',
-      brand: 'ThermoWorks',
+      nameEn: 'Waterproof Digital Instant-Read Food Thermometer & 12-Inch Skillet',
+      brand: 'CookReel Kitchen Spec',
       priceUsd: 89,
-      affiliateStore: 'Culinary Gear Partner',
+      affiliateStore: 'Editorial Equipment Note',
       image: '/images/gear_cast_iron_skillet_1795527125638.jpg',
     },
     ingredientsEn: [
-      { item: 'Low-sodium chicken or beef broth (for deglazing)', amount: 120, unit: 'ml' },
-      { item: 'Cold unsalted butter cubes (for pan sauce)', amount: 30, unit: 'g' },
-      { item: 'Fresh lemon juice & minced shallots', amount: 25, unit: 'g' },
-      { item: 'Fresh parsley, thyme & rosemary stems', amount: 15, unit: 'g' },
+      { item: 'Boneless skinless chicken breast cutlets (or steak/salmon fillets for practice)', amount: 450, unit: 'g' },
+      { item: 'High-smoke-point avocado or extra-virgin olive oil (for searing)', amount: 15, unit: 'ml' },
+      { item: 'Low-sodium chicken or beef broth (for pan deglazing)', amount: 120, unit: 'ml' },
+      { item: 'Freshly squeezed lemon juice (acid balance for deglazing)', amount: 15, unit: 'ml' },
+      { item: 'Finely minced shallot & crushed garlic cloves', amount: 30, unit: 'g' },
+      { item: 'Cold unsalted butter, cut into 4 chilled cubes (for monter au beurre)', amount: 30, unit: 'g' },
+      { item: 'Fresh flat-leaf parsley, thyme & rosemary stems (properly hydrated)', amount: 15, unit: 'g' },
+      { item: 'Flaky kosher salt & freshly cracked black pepper', amount: 6, unit: 'g' },
     ],
     stepsEn: [
       {
-        title: 'Preheat Skillet & Dry Protein Surface',
+        title: '1. Leidenfrost Water-Drop Skillet Preheat & Protein Drying',
         instruction:
-          'Preheat dry skillet for 3 minutes until a drop of water glides across the surface, add oil, and sear dry protein.',
+          'Blot the chicken cutlets (or steak/salmon fillets) bone-dry with paper towels and season both sides with kosher salt and black pepper. Heat a dry stainless-steel or seasoned cast-iron skillet over medium-high heat for 3 minutes until a drop of water forms a single dancing bead across the metal. Swirl in 15ml oil.',
         timerSeconds: 180,
       },
       {
-        title: 'Verify USDA Internal Temperature',
+        title: '2. Undisturbed Golden Sear & Fond Development',
         instruction:
-          'Insert a digital food thermometer into the thickest center of the meat (74°C / 165°F for poultry; 63°C / 145°F for beef or fish) and transfer to a clean board.',
+          'Lay the cutlets into the hot skillet away from you. Sear undisturbed for 4 minutes per side until a golden-brown Maillard crust forms and caramelized brown bits (fond) coat the bottom of the pan.',
+        timerSeconds: 240,
+      },
+      {
+        title: '3. Digital Thermometer USDA Internal Temperature Verification',
+        instruction:
+          'Insert a calibrated digital instant-read thermometer horizontally into the thickest center of the meat: verify 74°C (165°F) for poultry, or 63°C (145°F) for whole beef steaks and salmon fillets. Transfer the cooked protein to a warm plate to rest for 3 minutes.',
         timerSeconds: 180,
       },
       {
-        title: '60-Second Fond Deglaze & Butter Swirl',
+        title: '4. 60-Second Fond Deglazing & Cold Butter Emulsion ("Monter au Beurre")',
         instruction:
-          'Pour broth and lemon juice into the hot skillet, scrape up browned fond with a wooden spoon, turn off heat, and swirl in cold butter.',
+          'Lower heat to medium, add minced shallots and garlic to the hot skillet for 30 seconds, then pour in 120ml broth and 15ml fresh lemon juice. Scrape up all browned fond with a wooden spoon until reduced by half (about 60 seconds). Turn off the burner completely, swirl in 30g cold cubed butter and fresh chopped parsley until glossy, and spoon over the rested meat.',
         timerSeconds: 90,
+      },
+      {
+        title: '5. Store Remaining Fresh Herbs for 14-Day Crispness',
+        instruction:
+          'Trim 1cm off leftover parsley or cilantro stems, place upright in a jar with 2cm cold water, cover loosely, and refrigerate; wrap leftover thyme and rosemary in a slightly damp paper towel inside a sealed bag.',
+        timerSeconds: 60,
       },
     ],
   },
@@ -6045,6 +6089,8 @@ export const LEGACY_RECIPE_SLUG_ALIASES: Record<string, string> = {
     'warm-cinnamon-honeycrisp-apple-and-toasted-pecan-skillet-crisp',
   'november-sheet-pan-honey-thyme-chicken-thighs-sweet-potatoes':
     'sheet-pan-honey-thyme-chicken-thighs-and-roasted-sweet-potatoes',
+  'essential-cooking-temperatures-pan-deglazing-and-herb-storage-guide':
+    'essential-cooking-tips-internal-meat-temperatures-pan-deglazing-herb-storage',
 };
 
 export function findRecipeBySlug(

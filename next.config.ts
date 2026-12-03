@@ -200,6 +200,11 @@ export default function createNextConfig(phase: string): NextConfig {
         destination: '/recipes/sheet-pan-honey-thyme-chicken-thighs-and-roasted-sweet-potatoes',
         permanent: true,
       },
+      {
+        source: '/recipes/essential-cooking-temperatures-pan-deglazing-and-herb-storage-guide',
+        destination: '/recipes/essential-cooking-tips-internal-meat-temperatures-pan-deglazing-herb-storage',
+        permanent: true,
+      },
     ];
   },
   output: 'standalone',

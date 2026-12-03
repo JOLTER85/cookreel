@@ -24,6 +24,7 @@ import {
   Printer,
   Share2,
   ShieldAlert,
+  ShieldCheck,
   ExternalLink,
   Check,
 } from 'lucide-react';
@@ -1410,6 +1411,242 @@ export function RecipeDetailClient({
           </div>
         </div>
       </article>
+
+      {/* Special Comprehensive Reference Tables & Practice Recipes Showcase for the Essential Cooking Tips Guide */}
+      {recipe.slug ===
+        'essential-cooking-tips-internal-meat-temperatures-pan-deglazing-herb-storage' && (
+        <section className="mt-12 space-y-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
+                Complete Kitchen Reference Matrices
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-slate-900 mt-1">
+                USDA Internal Meat Temperature Chart, 60-Second Pan Deglazing &amp; 14-Day Herb Storage
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Bookmark or print these three tables for instant reference when searing steaks, roasting poultry, deglazing skillet sauces, or storing weekly grocery herbs.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Table 1: USDA Internal Meat Temperatures + Practice Recipes */}
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+                <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
+                  <span>1. Official USDA Safe Minimum Internal Temperatures</span>
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-emerald-200 text-emerald-950 font-mono uppercase">
+                        <th className="py-2 pr-2">Protein / Cut</th>
+                        <th className="py-2 px-2">USDA Target</th>
+                        <th className="py-2 pl-2">Practice Recipe</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-emerald-200/70 text-slate-800">
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          All Poultry (Chicken, Turkey, Duck &amp; Ground)
+                        </td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-emerald-900">
+                          74°C (165°F)
+                        </td>
+                        <td className="py-2.5 pl-2">
+                          <Link
+                            href="/recipes/air-fryer-or-skillet-golden-lemon-herb-chicken-thighs"
+                            className="text-amber-800 font-bold hover:underline"
+                          >
+                            Lemon Herb Chicken →
+                          </Link>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Whole Beef, Veal, Lamb &amp; Pork Steaks/Chops
+                        </td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-emerald-900">
+                          63°C (145°F) + 3m rest
+                        </td>
+                        <td className="py-2.5 pl-2">
+                          <Link
+                            href="/recipes/keto-garlic-herb-butter-ribeye-steak-high-protein"
+                            className="text-amber-800 font-bold hover:underline"
+                          >
+                            Garlic Butter Ribeye →
+                          </Link>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Salmon, Trout, Cod &amp; Fin Fish
+                        </td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-emerald-900">
+                          63°C (145°F)
+                        </td>
+                        <td className="py-2.5 pl-2">
+                          <Link
+                            href="/recipes/15-minute-crispy-cast-iron-salmon-lemon-caper"
+                            className="text-amber-800 font-bold hover:underline"
+                          >
+                            15-Min Crispy Salmon →
+                          </Link>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Ground Beef, Pork &amp; Lamb
+                        </td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-emerald-900">
+                          71°C (160°F)
+                        </td>
+                        <td className="py-2.5 pl-2">
+                          <Link
+                            href="/recipes/keto-crispy-smashed-burger-bowls-special-sauce"
+                            className="text-amber-800 font-bold hover:underline"
+                          >
+                            Smashed Burger Bowls →
+                          </Link>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Egg Dishes &amp; Reheated Leftovers
+                        </td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-emerald-900">
+                          71–74°C (160–165°F)
+                        </td>
+                        <td className="py-2.5 pl-2">
+                          <Link
+                            href="/recipes/one-pan-mediterranean-shakshuka-spiced-poached-eggs"
+                            className="text-amber-800 font-bold hover:underline"
+                          >
+                            Skillet Shakshuka →
+                          </Link>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Table 2: 14-Day Fresh Herb Storage Matrix */}
+              <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-5 space-y-3">
+                <h3 className="font-serif text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-amber-800 shrink-0" />
+                  <span>2. Fresh Herb Storage Matrix (Up to 14 Days Crisp)</span>
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-amber-200 text-amber-950 font-mono uppercase">
+                        <th className="py-2 pr-2">Herb Variety</th>
+                        <th className="py-2 px-2">Storage Method</th>
+                        <th className="py-2 pl-2">Shelf Life</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-amber-200/70 text-slate-800">
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Parsley, Cilantro, Dill &amp; Mint (Soft Tender Stems)
+                        </td>
+                        <td className="py-2.5 px-2">
+                          Trim 1cm off stems, stand upright in jar with 2cm cold water, cover loosely, refrigerate at 4°C (40°F).
+                        </td>
+                        <td className="py-2.5 pl-2 font-mono font-bold text-amber-900">
+                          12–14 Days
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Rosemary, Thyme, Sage &amp; Oregano (Woody Stems)
+                        </td>
+                        <td className="py-2.5 px-2">
+                          Wrap loosely in a barely damp paper towel inside a zip-top bag in the refrigerator crisper drawer.
+                        </td>
+                        <td className="py-2.5 pl-2 font-mono font-bold text-amber-900">
+                          14–21 Days
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Fresh Sweet Basil (Cold-Sensitive Tropical)
+                        </td>
+                        <td className="py-2.5 px-2">
+                          Trim stems and stand in a glass of water on the kitchen counter at room temperature (20°C / 68°F)—never refrigerate.
+                        </td>
+                        <td className="py-2.5 pl-2 font-mono font-bold text-amber-900">
+                          7–10 Days
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-2 font-bold">
+                          Chives &amp; Green Scallions
+                        </td>
+                        <td className="py-2.5 px-2">
+                          Stand roots in 2cm water in the fridge or wrap dry in paper towel inside an airtight container.
+                        </td>
+                        <td className="py-2.5 pl-2 font-mono font-bold text-amber-900">
+                          10–14 Days
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Links to Recipes Using Pan Deglazing & Fresh Herbs */}
+            <div className="pt-4 border-t border-slate-200">
+              <h3 className="font-serif text-lg font-bold text-slate-900 mb-3">
+                Practice Pan Deglazing, Skillet Searing &amp; Fresh Herb Finishing with These Recipes:
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  {
+                    slug: '15-minute-crispy-cast-iron-salmon-lemon-caper',
+                    title: '15-Min Crispy Cast-Iron Salmon (Lemon-Caper Pan Deglaze)',
+                    badge: 'USDA 63°C · Dill & Parsley',
+                  },
+                  {
+                    slug: 'pan-seared-herb-butter-turkey-cutlets-with-cranberry-shallot-jus',
+                    title: 'Pan-Seared Herb Butter Turkey Cutlets & Cranberry Shallot Jus',
+                    badge: 'USDA 74°C · 60-Sec Fond Jus',
+                  },
+                  {
+                    slug: 'rosemary-garlic-butter-steak-bites-and-caramelized-mushrooms',
+                    title: 'Rosemary Garlic Butter Steak Bites & Caramelized Mushrooms',
+                    badge: 'USDA 63°C · Fresh Rosemary',
+                  },
+                  {
+                    slug: '15-minute-garlic-butter-shrimp-scampi-linguine',
+                    title: '15-Min Garlic Butter Shrimp Scampi Linguine (Broth-Lemon Deglaze)',
+                    badge: 'USDA 63°C · Fresh Parsley',
+                  },
+                ].map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/recipes/${item.slug}`}
+                    className="p-4 rounded-xl bg-[#FAF9F6] border border-slate-200 hover:border-amber-800 transition-all flex flex-col justify-between gap-2 group"
+                  >
+                    <span className="text-[11px] font-mono font-bold text-amber-800 uppercase">
+                      {item.badge}
+                    </span>
+                    <span className="font-serif text-sm font-bold text-slate-900 group-hover:text-amber-800 leading-snug">
+                      {item.title}
+                    </span>
+                    <span className="text-xs font-bold text-amber-800 inline-flex items-center gap-1">
+                      <span>Open Recipe</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related Recipes in the Same Pillar */}
       {relatedRecipes.length > 0 && (
