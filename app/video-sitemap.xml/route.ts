@@ -6,8 +6,8 @@ import {
 } from '@/lib/cookreel-data';
 
 function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
+  return String(str || '')
+    .replace(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
