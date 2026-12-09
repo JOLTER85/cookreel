@@ -83,9 +83,297 @@ export interface WorldCuisineArticle {
   servingAndPairingNoteEn: string;
   relatedRecipeSlug: string;
   relatedRecipeTitleEn: string;
+  videoUrl?: string;
+  videoBreakdownStagesEn?: {
+    timeRange: string;
+    title: string;
+    detail: string;
+  }[];
 }
 
 export const WORLD_CUISINES_BLOG_ARTICLES: WorldCuisineArticle[] = [
+  {
+    id: 'wc-morocco-01',
+    slug: 'moroccan-djaj-mqalli-chicken-tagine-preserved-lemons-olives-video-guide',
+    titleEn:
+      'Inside the Video: The Culinary Science of Moroccan Chicken Tagine with Preserved Lemons & Green Olives (Djaj Mqalli)',
+    subtitleEn:
+      'A frame-by-frame culinary deep dive into our Moroccan Djaj Mqalli cooking video—explaining saffron-ginger chermoula marination, melting grated onions into golden daghmira gravy, and balancing cured preserved lemons.',
+    dishNameEn: 'Moroccan Chicken Tagine (Djaj Mqalli)',
+    countryOriginEn: 'Morocco (Fes & Marrakech)',
+    regionSlug: 'middle-east-north-africa',
+    regionLabelEn: 'Middle East & North Africa',
+    heroImage: '/images/recipe_moroccan_chicken_tagine.jpg',
+    videoUrl: '/media-clips/moroccan-chicken-olive-preserved-lemon-tagine.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: Chermoula & Saffron-Ginger Marination',
+        detail:
+          'Massaging bone-in chicken thighs with grated garlic paste, ground ginger (skinjbir), turmeric (kharkoum), fresh cilantro/parsley, and warm Taliouine saffron infusion so water- and fat-soluble aromatics penetrate the meat.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: Melting Grated Onions into Golden Daghmira',
+        detail:
+          'Simmering finely box-grated yellow onions in extra-virgin olive oil and aged smen under a closed conical lid until the onion pectin and natural sugars caramelize into a thick, flour-free Moroccan gravy.',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Preserved Lemon Rind & Blanched Green Olive Finish',
+        detail:
+          'Folding rinsed preserved lemon peel strips and blanched Picholine green olives into the reduced daghmira during the final minutes to preserve bright citrus oils without over-salting the sauce.',
+      },
+    ],
+    readingMinutes: 8,
+    prepAndCookSummaryEn: '50 Mins Total · Tagine & Daghmira Reduction Method',
+    usdaSafetyTempEn:
+      'Braise bone-in chicken thighs to a minimum internal temperature of 74°C (165°F) near the bone',
+    publishedDate: '2026-11-28',
+    updatedDate: '2026-11-30',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'In the imperial cities of Fes and Marrakech, Djaj Mqalli—chicken braised with preserved lemons (l’hamd markad) and green olives—is the benchmark by which a Moroccan kitchen’s technique is judged. Our accompanying 12-second step-by-step cooking video captures the three defining transformations of this dish: aromatic spice rubbing, slow onion emulsification, and the bright citrus-olive finish.',
+      'What makes authentic Moroccan Djaj Mqalli completely different from Western braised chicken is the texture of its sauce, known in Moroccan Arabic as daghmira. Never thickened with flour or cornstarch, true daghmira relies on grating yellow onions on a coarse box grater (or pulsing them carefully) so their cell walls break down during the 30-minute covered simmer. Combined with warm saffron water, ground ginger, turmeric, and a touch of aged cultured butter (smen), the dissolved onion fibers emulsify with the rendering poultry juices and olive oil into a glossy, amber-gold coating.',
+      'Equally important is how Moroccan cooks handle preserved lemons and brined green olives. Because preserved lemons are cured for months in sea salt and fresh lemon juice, adding them whole at the start of cooking would make the gravy overly salty. Instead, as demonstrated in the third stage of our video clip, only the rinsed, pith-trimmed outer rind is sliced into strips and folded in alongside blanched green olives during the final 8 to 10 minutes of uncovered reduction.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Taliouine Saffron Threads (steeped in 60ml warm water) & Ground Turmeric (Kharkoum)',
+        'Pungent Ground Ginger (Skinjbir), Grated Fresh Garlic Paste & Cracked Black Pepper',
+        'Cured Moroccan Preserved Lemon Rind (L’hamd Markad) & Picholine Green Olives',
+        'Fresh Cilantro (Qasbour), Flat-Leaf Parsley (Maadnous) & Aged Smen Butter',
+      ],
+      flavorBalanceNoteEn:
+        'Earthy warmth from ginger and saffron balanced by sweet caramelized onion daghmira, lacto-fermented preserved lemon tang, and buttery green olives.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Grate Onions Instead of Slicing for Authentic Daghmira',
+        detail:
+          'Grate 300g of yellow onions on the large holes of a box grater. When simmered covered with 60ml of saffron water, grated onions release their moisture immediately and melt into a velvety gravy rather than remaining stringy.',
+      },
+      {
+        title: 'Blanch Olives & Rinse Preserved Lemon Rind First',
+        detail:
+          'Simmer green olives in plain unsalted water for 2 minutes and drain, then rinse preserved lemon quarters and remove the salty inner pulp so the final tagine reduction is bright rather than briny.',
+      },
+      {
+        title: 'Uncovered Final 8-Minute Glaze Reduction',
+        detail:
+          'Once the chicken thighs reach 74°C (165°F), remove the lid for the final 8 minutes over medium-low heat until the water evaporates and golden olive oil shimmers around the thickened onion daghmira.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Moroccan Preserved Lemon Rind (35g)',
+        homeKitchenSwap:
+          '2 wide strips fresh lemon zest + 15ml fresh lemon juice + 1/4 tsp flaky sea salt',
+        ratioAndNote:
+          'Simmer the fresh zest strips in the onion sauce for 8 minutes and stir in the fresh juice off the heat.',
+      },
+      {
+        traditionalIngredient: 'Aged Moroccan Smen (Fermented Butter, 10g)',
+        homeKitchenSwap: '10g Clarified Ghee or Cultured Unsalted Butter',
+        ratioAndNote:
+          '1:1 gram swap that provides rich dairy depth alongside extra-virgin olive oil.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Serve hot in the tagine base with crusty warm Moroccan khobz (semolina flatbread) for scooping up the golden onion daghmira and olives.',
+    relatedRecipeSlug:
+      'moroccan-chicken-tagine-preserved-lemons-and-green-olives',
+    relatedRecipeTitleEn:
+      'Traditional Moroccan Chicken Tagine with Preserved Lemons & Green Olives (Djaj Mqalli)',
+  },
+  {
+    id: 'wc-morocco-02',
+    slug: 'moroccan-lamb-tagine-caramelized-prunes-almonds-lham-bel-barquq-video-guide',
+    titleEn:
+      'Inside the Video: Moroccan Royal Lamb Tagine with Caramelized Prunes & Toasted Almonds (Lham bel Barquq)',
+    subtitleEn:
+      'How our Lham bel Barquq cooking video demonstrates the classic Moroccan m’assel technique—braising Ras el Hanout spiced meat first, then poaching prunes in honey-cinnamon tagine broth and garnishing with crisp golden almonds.',
+    dishNameEn: 'Moroccan Lamb & Prune Tagine (Lham bel Barquq)',
+    countryOriginEn: 'Morocco (Meknes, Fes & Rabat)',
+    regionSlug: 'middle-east-north-africa',
+    regionLabelEn: 'Middle East & North Africa',
+    heroImage: '/images/recipe_moroccan_lamb_prune_tagine.jpg',
+    videoUrl: '/media-clips/moroccan-lamb-prune-toasted-almond-tagine.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: Low-Heat Spice Blooming with Ras el Hanout & Saffron',
+        detail:
+          'Sweating 4cm cubes of lamb shoulder (or beef chuck) over medium-low heat with grated onions, garlic, ginger, saffron, a whole Ceylon cinnamon stick, and Ras el Hanout without scorching the delicate spices.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: Separate M’assel Prune Poaching in Honey-Cinnamon Broth',
+        detail:
+          'Ladling 100ml of aromatic braising broth into a small pan with pitted prunes, wildflower honey, ground cinnamon, and orange blossom water until reduced into a jewel-like syrup.',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Plating with Cold-Oil Toasted Almonds & White Sesame',
+        detail:
+          'Crowning the fork-tender braised meat with caramelized prunes, crunchy golden blanched almonds, and toasted white sesame seeds.',
+      },
+    ],
+    readingMinutes: 8,
+    prepAndCookSummaryEn: '70 Mins Total · Savory Braise + M’assel Fruit Glaze',
+    usdaSafetyTempEn:
+      'USDA minimum 63°C (145°F); braise shoulder/chuck cuts to 88–92°C (190–198°F) for fork-tender collagen conversion',
+    publishedDate: '2026-11-28',
+    updatedDate: '2026-11-30',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'Few dishes capture the celebratory spirit of Moroccan hospitality quite like Lham bel Barquq—tender lamb or beef braised with saffron and Ras el Hanout, crowned with cinnamon-honey caramelized prunes and crunchy fried almonds. Featured in our second Moroccan cooking video clip, this dish traces its lineage to centuries of Andalusian-Moroccan palace banquets where savory slow-cooked meats were paired with orchard fruits, fragrant flower waters, and toasted nuts.',
+      'A common misconception outside Morocco is that fruit tagines are cooked by tossing dried prunes and sugar directly into the meat pot from the beginning. As our video breakdown illustrates, authentic Moroccan cooks strictly separate the savory meat braise from the sweet fruit glazing—a technique called t’assal (making m’assel). The lamb shoulder or beef chuck is first braised slowly with grated onions, ginger, saffron, black pepper, a tied bundle of fresh cilantro and parsley (qabta), and a whole cinnamon quill until the collagen melts into a savory golden sauce.',
+      'Only during the final 10 minutes do you transfer a ladleful of that gelatin-rich tagine broth into a separate small saucepan to poach the prunes with wildflower honey, ground cinnamon, and a splash of distilled orange blossom water (mazhar). When spooned over the savory meat and topped with blanched almonds fried from cool oil, every bite offers distinct layers of savory, floral-sweet, and crisp.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Artisanal Ras el Hanout Blend, Ground Ginger & Saffron Threads',
+        'Whole Ceylon Cinnamon Stick (Savory Braise) & Ground Cinnamon (Prune Glaze)',
+        'Pitted Plump Prunes, Wildflower Honey & Distilled Orange Blossom Water (Mazhar)',
+        'Blanched Golden-Fried Almonds, Toasted White Sesame Seeds & Fresh Herb Qabta',
+      ],
+      flavorBalanceNoteEn:
+        'Deep savory umami from gelatin-rich braised lamb/beef contrasted against floral honey-cinnamon glazed prunes and crisp, nutty toasted almonds.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Gentle Spice Sweating Instead of High-Heat Scorching',
+        detail:
+          'Start the meat cubes, grated onion, olive oil, and ground spices over medium-low heat for 5 minutes. Gentle heat blooms the essential oils in Ras el Hanout, ginger, and saffron without burning them.',
+      },
+      {
+        title: 'Two-Pan M’assel Prune Glazing',
+        detail:
+          'Poach the prunes in a separate small pan using 100ml of strained broth from the meat pot plus 25g honey, 1/2 tsp ground cinnamon, and 5ml orange blossom water so the main meat gravy stays savory and clear.',
+      },
+      {
+        title: 'Cold-Oil Almond Toasting for Even Golden Crunch',
+        detail:
+          'Place blanched skinless almonds in a skillet with cool oil before turning the burner to medium-low. Stirring continuously as the oil warms toasts the almonds evenly to the core.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Boneless Lamb Shoulder Cubes (500g)',
+        homeKitchenSwap: '500g Well-Marbled Beef Chuck Roast Cubes',
+        ratioAndNote:
+          '1:1 weight replacement; beef chuck is equally traditional across Moroccan homes for Lham bel Barquq.',
+      },
+      {
+        traditionalIngredient: 'Ras el Hanout Spice Blend (1.5 tsp / 6g)',
+        homeKitchenSwap:
+          '1/2 tsp ginger + 1/4 tsp cinnamon + 1/4 tsp coriander + 1/4 tsp cardamom + pinch nutmeg & allspice',
+        ratioAndNote:
+          'Delivers the authentic warm, aromatic profile using standard spice drawer staples.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Garnish with toasted white sesame seeds and crisp golden almonds immediately before serving alongside warm semolina khobz bread.',
+    relatedRecipeSlug:
+      'moroccan-lamb-tagine-caramelized-prunes-and-toasted-almonds',
+    relatedRecipeTitleEn:
+      'Moroccan Lamb or Beef Tagine with Caramelized Prunes, Cinnamon & Toasted Almonds (Lham bel Barquq)',
+  },
+  {
+    id: 'wc-morocco-03',
+    slug: 'authentic-moroccan-harira-soup-chickpeas-lentils-tedouira-video-guide',
+    titleEn:
+      'Inside the Video: The Heritage of Moroccan Harira Soup — Leafy Krafs, Chickpea-Lentil Pairing & Silky Tedouira',
+    subtitleEn:
+      'Exploring our step-by-step Moroccan Harira video clip: how grated tomatoes, celery leaves (krafs), ginger, cinnamon, and the traditional tedouira liaison create Morocco’s most beloved velvety soup.',
+    dishNameEn: 'Authentic Moroccan Harira Soup',
+    countryOriginEn: 'Morocco (National Heritage Dish)',
+    regionSlug: 'middle-east-north-africa',
+    regionLabelEn: 'Middle East & North Africa',
+    heroImage: '/images/recipe_moroccan_harira_soup.jpg',
+    videoUrl: '/media-clips/moroccan-harira-chickpea-lentil-soup.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: Aromatic Base of Krafs (Celery Leaves), Grated Tomatoes & Warm Spices',
+        detail:
+          'Simmering finely chopped leafy celery heart (krafs), cilantro, parsley, grated onion, grated ripe tomatoes, ginger, turmeric, and a touch of Ceylon cinnamon with peeled chickpeas and brown lentils.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: Whisking the Silky Tedouira Liaison & Broken Vermicelli',
+        detail:
+          'Pouring a smooth cold-water and lemon tedouira slurry in a thin stream into the simmering soup alongside fine broken vermicelli noodles (chaariya) to create a velvety texture.',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Off-Heat Fresh Cilantro & Lemon Wedge Service',
+        detail:
+          'Finishing the steaming, satin-textured Harira above 74°C (165°F) with fresh chopped cilantro and bright lemon wedges.',
+      },
+    ],
+    readingMinutes: 7,
+    prepAndCookSummaryEn: '45 Mins Total · One-Pot Simmer & Tedouira Liaison',
+    usdaSafetyTempEn:
+      'Maintain a full rolling simmer above 74°C (165°F) for 8 minutes after whisking in the tedouira slurry and vermicelli',
+    publishedDate: '2026-11-28',
+    updatedDate: '2026-11-30',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'Named after the Arabic word harir (meaning silk), Harira is the soul of Moroccan soup craft. Served across Morocco to break the daily fast during Ramadan and enjoyed year-round in bustling medina cafes and home kitchens alike, Harira gets its poetic name from the satin-smooth mouthfeel of its spiced tomato, herb, and legume broth—a technique we showcase step by step in our third Moroccan cooking video.',
+      'Three culinary pillars give authentic Harira its signature character. First is the herbal trio of qasbour (fresh cilantro), maadnous (flat-leaf parsley), and above all krafs—the fragrant pale-green inner stalks and leaves of celery heart, which infuse the broth with an unmistakable savory botanical note. Second is the warming spice harmony of ground ginger, turmeric, black pepper, and a subtle half-teaspoon of sweet cinnamon that rounds out the natural acidity of grated ripe tomatoes.',
+      'The third pillar, shown in Stage 2 of our video clip, is the tedouira: a smooth cold-water flour liaison (often brightened with a squeeze of fresh lemon juice to emulate traditional Fassi lightly fermented starter) whisked slowly into the simmering pot alongside broken vermicelli noodles during the final 8 minutes. Peeling the translucent skins off the cooked chickpeas beforehand ensures every spoonful is effortlessly tender.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Leafy Celery Heart (Krafs), Fresh Cilantro (Qasbour) & Flat-Leaf Parsley (Maadnous)',
+        'Grated Ripe Plum Tomatoes, Rich Tomato Paste & Grated Yellow Onion',
+        'Ground Ginger, Turmeric, Cracked Black Pepper & 1/2 tsp Ceylon Cinnamon',
+        'Peeled Chickpeas, Brown/Green Lentils, Broken Vermicelli & Lemon Tedouira Liaison',
+      ],
+      flavorBalanceNoteEn:
+        'Bright tomato-lemon acidity and vibrant celery-cilantro herbal notes rounded by warm ginger-cinnamon spice and velvety legume-vermicelli body.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Rub Off Chickpea Skins for Fassi-Style Tenderness',
+        detail:
+          'Gently rub rinsed cooked chickpeas between a folded kitchen towel for 60 seconds so the loose skins slip off. Peeled chickpeas absorb the spiced tomato-herb broth and never feel tough.',
+      },
+      {
+        title: 'Stream in the Tedouira Slurry While Whisking Continuously',
+        detail:
+          'Whisk 20g flour (or rice flour for gluten-free) in 80ml cold water until lump-free. Pour slowly into the simmering pot while stirring, then simmer for 7–8 minutes with broken vermicelli until glossy.',
+      },
+      {
+        title: 'Two-Stage Herb Addition (Base + Off-Heat Finish)',
+        detail:
+          'Simmer half of the chopped cilantro and parsley with the celery leaves to build deep broth flavor, and stir the remaining fresh cilantro in off the heat right before ladling.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Wheat Flour Tedouira & Vermicelli (Gluten)',
+        homeKitchenSwap:
+          '20g Fine Rice Flour or Chickpea Flour for Tedouira + Broken Rice Vermicelli',
+        ratioAndNote:
+          '1:1 gram replacement that keeps the soup 100% gluten-free with the exact same silky sheen.',
+      },
+      {
+        traditionalIngredient: 'Traditional Aged Smen Butter (10g)',
+        homeKitchenSwap: '15ml Extra-Virgin Olive Oil',
+        ratioAndNote:
+          'Makes the Harira completely vegan while preserving its rich Mediterranean mouthfeel.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Serve steaming hot in deep ceramic bowls with fresh lemon wedges, dates, or crusty warm bread.',
+    relatedRecipeSlug:
+      'authentic-moroccan-harira-chickpea-lentil-and-herb-soup',
+    relatedRecipeTitleEn:
+      'Authentic Moroccan Harira Soup with Chickpeas, Lentils, Tomatoes & Fresh Herbs',
+  },
   {
     id: 'wc-01',
     slug: 'italian-pasta-emulsion-cacio-e-pepe-and-truffle-tagliatelle',

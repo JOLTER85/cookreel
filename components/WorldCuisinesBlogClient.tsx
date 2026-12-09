@@ -18,6 +18,8 @@ import {
   MapPin,
   Flame,
   Utensils,
+  Film,
+  Play,
 } from 'lucide-react';
 import {
   WORLD_REGIONS,
@@ -78,6 +80,18 @@ export function WorldCuisinesBlogClient() {
         if (Array.isArray(parsed) && parsed.length > 0) {
           setTimeout(() => {
             setArticles([...parsed, ...WORLD_CUISINES_BLOG_ARTICLES]);
+          }, 0);
+        }
+      }
+      const params = new URLSearchParams(window.location.search);
+      const topicParam = params.get('topic');
+      if (topicParam) {
+        const matched = WORLD_CUISINES_BLOG_ARTICLES.find(
+          (a) => a.slug === topicParam || a.id === topicParam || a.relatedRecipeSlug === topicParam
+        );
+        if (matched) {
+          setTimeout(() => {
+            setActiveArticleId(matched.id);
           }, 0);
         }
       }
@@ -352,6 +366,76 @@ export function WorldCuisinesBlogClient() {
             );
           })}
         </div>
+
+        {/* Dedicated Moroccan Cooking Videos & Companion Topics Bar */}
+        <div className="pt-3 border-t border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-amber-900 font-bold">
+              <Film className="w-3.5 h-3.5 text-amber-800" />
+              <span>
+                Featured Moroccan Cooking Video Series (3 Videos + 3 In-Depth Companion Topics)
+              </span>
+            </div>
+            <Link
+              href="/videos"
+              className="text-xs font-bold text-amber-800 hover:underline inline-flex items-center gap-1"
+            >
+              <span>Open Video Theater Hub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {articles
+              .filter((a) => Boolean(a.videoUrl))
+              .map((moroccanArt, index) => {
+                const isSelected = activeArticle?.id === moroccanArt.id;
+                return (
+                  <button
+                    key={moroccanArt.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedRegion('all');
+                      setSearchQuery('');
+                      setActiveArticleId(moroccanArt.id);
+                      const el = document.getElementById(
+                        'featured-world-article-reader'
+                      );
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    }}
+                    className={`p-3 rounded-xl border text-left transition-all flex items-start gap-2.5 cursor-pointer ${
+                      isSelected
+                        ? 'bg-amber-900 text-white border-amber-950 shadow-sm'
+                        : 'bg-[#FAF9F6] hover:bg-amber-50/70 text-slate-900 border-amber-200'
+                    }`}
+                  >
+                    <span
+                      className={`w-6 h-6 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                        isSelected
+                          ? 'bg-amber-400 text-slate-950'
+                          : 'bg-amber-800 text-white'
+                      }`}
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`text-[10px] font-mono uppercase tracking-wider font-bold ${
+                          isSelected ? 'text-amber-200' : 'text-amber-800'
+                        }`}
+                      >
+                        Moroccan Video Topic #{index + 1} · 0:12 Clip
+                      </div>
+                      <div className="font-serif text-xs sm:text-sm font-bold leading-snug line-clamp-1">
+                        {moroccanArt.dishNameEn}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+          </div>
+        </div>
       </div>
 
       {publishSuccessBanner && (
@@ -425,27 +509,55 @@ export function WorldCuisinesBlogClient() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] bg-slate-100">
-              <Image
-                src={activeArticle.heroImage}
-                alt={activeArticle.dishNameEn}
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                referrerPolicy="no-referrer"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold">
-                  Iconic Dish Spotlight
+            <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] bg-slate-950 flex flex-col justify-between">
+              {activeArticle.videoUrl ? (
+                <div className="relative w-full h-full min-h-[280px] sm:min-h-[360px] flex flex-col">
+                  <video
+                    key={activeArticle.videoUrl}
+                    src={activeArticle.videoUrl}
+                    poster={activeArticle.heroImage}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover flex-1"
+                  />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="px-2.5 py-1 rounded bg-slate-950/90 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold inline-flex items-center gap-1.5">
+                      <Play className="w-3 h-3 fill-current" />
+                      <span>Companion Cooking Video · 0:12</span>
+                    </span>
+                    <span className="px-2.5 py-1 rounded bg-amber-800/95 text-white text-[11px] font-mono font-bold">
+                      {activeArticle.countryOriginEn}
+                    </span>
+                  </div>
                 </div>
-                <div className="font-serif text-xl font-bold">
-                  {activeArticle.dishNameEn}
-                </div>
-                <div className="text-xs text-slate-200 font-mono mt-0.5">
-                  {activeArticle.prepAndCookSummaryEn}
-                </div>
-              </div>
+              ) : (
+                <>
+                  <Image
+                    src={activeArticle.heroImage}
+                    alt={activeArticle.dishNameEn}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold">
+                      Iconic Dish Spotlight
+                    </div>
+                    <div className="font-serif text-xl font-bold">
+                      {activeArticle.dishNameEn}
+                    </div>
+                    <div className="text-xs text-slate-200 font-mono mt-0.5">
+                      {activeArticle.prepAndCookSummaryEn}
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -467,6 +579,43 @@ export function WorldCuisinesBlogClient() {
                   ))}
                 </div>
               </section>
+
+              {activeArticle.videoBreakdownStagesEn &&
+                activeArticle.videoBreakdownStagesEn.length > 0 && (
+                  <section className="p-5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <Film className="w-5 h-5 text-amber-800 shrink-0" />
+                        <span>
+                          Companion Video Stage-by-Stage Breakdown (0:00 – 0:12)
+                        </span>
+                      </h3>
+                      <span className="px-2 py-0.5 rounded bg-amber-800 text-white text-[11px] font-mono font-bold">
+                        3 Visual Stages
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {activeArticle.videoBreakdownStagesEn.map((st, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-lg bg-white border border-amber-200/90 flex items-start gap-3"
+                        >
+                          <span className="px-2 py-1 rounded bg-slate-900 text-amber-300 font-mono text-[11px] font-bold shrink-0">
+                            {st.timeRange}
+                          </span>
+                          <div className="space-y-0.5">
+                            <div className="font-serif text-sm font-bold text-slate-900">
+                              {st.title}
+                            </div>
+                            <p className="text-xs text-slate-700 leading-relaxed">
+                              {st.detail}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
 
               <section className="space-y-4 pt-6 border-t border-slate-200">
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">

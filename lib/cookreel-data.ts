@@ -277,6 +277,553 @@ export const SITE_ARCHITECTURE: CategoryArchitecture[] = [
 
 export const COOKREEL_RECIPES: CulinaryRecipe[] = [
   {
+    id: 'moroccan-chicken-olive-lemon-tagine',
+    slug: 'moroccan-chicken-tagine-preserved-lemons-and-green-olives',
+    category: 'healthy-diet',
+    subcategoryId: 'high-protein-meals',
+    categoryLabelEn: 'Healthy & Diet · Moroccan Culinary Video Guide',
+    titleEn:
+      'Traditional Moroccan Chicken Tagine with Preserved Lemons & Green Olives (Djaj Mqalli)',
+    subtitleEn:
+      'Authentic Marrakech & Fes braised chicken thighs marinated in garlic-ginger-saffron chermoula, slow-simmered into a golden onion daghmira reduction with preserved lemon rind and Picholine green olives.',
+    wordCount: 1450,
+    shortVideoConceptEn:
+      '12-second 3-stage visual clip: (1) Rubbing bone-in chicken thighs with saffron, ground ginger, turmeric, and grated garlic chermoula; (2) Gently simmering grated onions into a golden Moroccan daghmira sauce; (3) Finishing with rinsed preserved lemon quarters, cracked green olives, and fresh cilantro.',
+    internalLinks: [
+      {
+        titleEn:
+          'Moroccan Lamb Tagine with Caramelized Prunes & Toasted Almonds (Lham bel Barquq)',
+        slug: 'moroccan-lamb-tagine-caramelized-prunes-and-toasted-almonds',
+        contextEn:
+          'Explore our sweet-and-savory festive Moroccan tagine video guide with honeyed prunes and cinnamon.',
+      },
+      {
+        titleEn:
+          'Authentic Moroccan Harira Soup with Chickpeas, Lentils & Fresh Herbs',
+        slug: 'authentic-moroccan-harira-chickpea-lentil-and-herb-soup',
+        contextEn:
+          'Serve this classic Moroccan starter soup alongside your chicken tagine feast.',
+      },
+    ],
+    introParagraphsEn: [
+      'Known across Morocco as Djaj Mqalli (or Djaj Mhamer when finished under the broiler for festive occasions), chicken braised with preserved lemons (l’hamd markad) and green olives is a cornerstone of Moroccan home and palace cooking. Unlike standard stews that rely on flour or heavy cream for body, an authentic Moroccan chicken tagine builds its velvety sauce—called daghmira—by slowly melting finely grated yellow onions with saffron threads, ground ginger (skinjbir), turmeric (kharkoum), cracked black pepper, and a touch of traditional aged fermented butter (smen).',
+      'In this step-by-step video guide, we break down the exact three-stage technique used in Fes and Marrakech kitchens: first blooming the warm spices and fresh herb chermoula directly on the chicken so the flavors penetrate to the bone; second, covering the heavy cast-iron braiser or conical clay tagine over low heat so the onions release their natural moisture and caramelize into a glossy golden reduction; and third, folding in rinsed preserved lemon rind and briny green olives during the final 10 minutes so their citrus brightness stays vibrant without turning the sauce overly salty.',
+    ],
+    whyThisWorksEn: [
+      'Grating or pulsing the yellow onions finely (rather than slicing into thick rings) allows the onion fibers to dissolve completely into a rich, spoon-coating daghmira gravy.',
+      'Rinsing the preserved lemon quarters and simmering the green olives in plain water for 3 minutes removes excess curing salt so you control the exact salinity of the sauce.',
+      'Bone-in, skinless chicken thighs stay juicy during the 35-minute covered braise while releasing natural gelatin that emulsifies with olive oil and saffron water.',
+      'USDA FoodData Central Nutrition (per 1 of 2 generous servings): 225g bone-in skinless chicken thighs (398 kcal, 44g protein) + 15ml extra-virgin olive oil (119 kcal) + 45g green olives, preserved lemon & onion daghmira (73 kcal, 2g protein, 7g net carbs) = 590 kcal · 46g Protein · 7g Net Carbs.',
+    ],
+    chefTipsEn: [
+      'Steep a generous pinch of Spanish or Moroccan Taliouine saffron threads in 60ml of warm water for 10 minutes before cooking so the crocin pigments release evenly throughout the broth.',
+      'Use only the rinsed outer rind of the preserved lemon cut into thin strips—discard the salty inner pulp and seeds before adding to the tagine.',
+      'If cooking in a traditional earthenware clay tagine, always place a metal heat diffuser over your gas or electric burner and maintain low-medium heat to prevent thermal shock.',
+    ],
+    usdaSafetyNoteEn:
+      'USDA Food Safety Guideline: Braise bone-in chicken thighs until the thickest point near the bone registers a minimum internal temperature of 74°C (165°F) on a calibrated digital food thermometer.',
+    substitutions: [
+      {
+        originalEn: 'Moroccan Preserved Lemon Rind (1 whole preserved lemon, 35g)',
+        substituteEn:
+          '2 strips fresh unwaxed lemon zest + 15ml fresh lemon juice + 1/4 tsp flaky sea salt',
+        chefNoteEn:
+          'Simmer the fresh lemon zest strips in the onion sauce during the last 10 minutes and stir in the fresh juice off the heat to replicate the floral citrus tang of cured lemons.',
+      },
+      {
+        originalEn: 'Traditional Moroccan Smen / Aged Cultured Butter (10g)',
+        substituteEn: '10g Clarified Ghee or Unsalted Cultured European Butter',
+        chefNoteEn:
+          'Adds the signature rich, nutty dairy undertone to the saffron-onion daghmira when traditional aged smen is unavailable.',
+      },
+      {
+        originalEn: 'Cracked Moroccan Meslalla or Picholine Green Olives (90g)',
+        substituteEn: '90g Pitted Castelvetrano or Manzanilla Green Olives',
+        chefNoteEn:
+          'Blanch supermarket brined olives in boiling water for 2 minutes and drain before adding to the tagine to remove tin or jar brine bitterness.',
+      },
+    ],
+    faqs: [
+      {
+        questionEn:
+          'Can I make this Moroccan chicken tagine in a Dutch oven or deep skillet instead of a clay tagine?',
+        answerEn:
+          'Yes. A heavy enameled cast-iron Dutch oven or deep 12-inch covered skillet works wonderfully on modern stoves. Keep the lid tightly closed during the first 25 minutes so condensation circulates back into the onion sauce, then uncover for the final 8 to 10 minutes to reduce the daghmira into a thick glaze.',
+      },
+      {
+        questionEn:
+          'Why did my Moroccan chicken tagine sauce turn out watery instead of thick?',
+        answerEn:
+          'Two things cause a thin sauce: adding too much water at the beginning (onions release plenty of liquid on their own, so you only need 60ml of saffron water) or slicing the onions too coarsely. Grate the onions on a box grater and let the sauce reduce uncovered at the end until the oil separates gently at the edges.',
+      },
+      {
+        questionEn:
+          'How long does cooked Moroccan chicken tagine keep in the refrigerator?',
+        answerEn:
+          'Cool within 90 minutes and store in an airtight glass container at 4°C (39°F) for up to 4 days. The saffron, ginger, and preserved lemon flavors deepen overnight. Reheat covered over medium-low heat to 74°C (165°F).',
+      },
+    ],
+    stepGalleryImages: [
+      '/images/hero_cookreel_studio_1795527112508.jpg',
+      '/images/action_searing_skillet_butter_1795530068462.jpg',
+      '/images/recipe_moroccan_chicken_tagine.jpg',
+    ],
+    authorName: 'CookReel Editorial',
+    authorRoleEn: 'Culinary Editorial Desk',
+    prepMinutes: 15,
+    cookMinutes: 35,
+    calories: 590,
+    proteinGrams: 46,
+    netCarbsGrams: 7,
+    videoDuration: '0:12',
+    videoUrl: '/media-clips/moroccan-chicken-olive-preserved-lemon-tagine.mp4',
+    image: '/images/recipe_moroccan_chicken_tagine.jpg',
+    gearItem: {
+      id: 'gear-moroccan-braiser-12',
+      nameEn: '3.5-Quart Enameled Cast-Iron Moroccan Tagine & Braiser',
+      brand: 'Staub Culinary',
+      priceUsd: 165,
+      affiliateStore: 'Culinary Gear Partner',
+      image: '/images/gear_cast_iron_skillet_1795527125638.jpg',
+    },
+    ingredientsEn: [
+      {
+        item: 'Bone-in, skinless chicken thighs, trimmed of excess fat',
+        amount: 600,
+        unit: 'g',
+      },
+      {
+        item: 'Yellow onions, finely grated on a coarse box grater',
+        amount: 300,
+        unit: 'g',
+      },
+      {
+        item: 'Fresh garlic cloves, finely grated into a paste',
+        amount: 4,
+        unit: 'cloves',
+      },
+      {
+        item: 'Ground ginger (skinjbir) & ground turmeric (kharkoum)',
+        amount: 8,
+        unit: 'g',
+      },
+      {
+        item: 'Saffron threads steeped in 60ml warm water',
+        amount: 60,
+        unit: 'ml',
+      },
+      {
+        item: 'Extra-virgin olive oil + 10g clarified butter or smen',
+        amount: 30,
+        unit: 'ml',
+      },
+      {
+        item: 'Moroccan preserved lemon (rinsed outer rind only, sliced into strips)',
+        amount: 35,
+        unit: 'g',
+      },
+      {
+        item: 'Pitted green Picholine or Castelvetrano olives (blanched 2 mins)',
+        amount: 90,
+        unit: 'g',
+      },
+      {
+        item: 'Finely chopped fresh cilantro & flat-leaf parsley (qasbour & maadnous)',
+        amount: 25,
+        unit: 'g',
+      },
+    ],
+    stepsEn: [
+      {
+        title: 'Marinate Chicken in Saffron-Ginger Chermoula',
+        instruction:
+          'In a wide bowl, toss the chicken thighs with grated garlic, ground ginger, ground turmeric, cracked black pepper, half of the chopped cilantro and parsley, and 2 tablespoons of the steeped saffron water. Massage thoroughly into the meat for 2 minutes.',
+        timerSeconds: 120,
+      },
+      {
+        title: 'Layer Grated Onions & Sear Aromatics Gently',
+        instruction:
+          'Warm the extra-virgin olive oil and clarified butter (or smen) in a heavy braiser or tagine base over medium-low heat. Spread the finely grated yellow onions across the bottom, nestle the spiced chicken thighs on top, and gently sear for 5 minutes without scorching the spices.',
+        timerSeconds: 300,
+      },
+      {
+        title: 'Covered Low-Heat Braise with Saffron Infusion',
+        instruction:
+          'Pour the remaining 40ml of warm saffron water around the perimeter of the pan. Cover tightly with the conical tagine lid or Dutch oven lid, lower the heat to a gentle simmer, and braise for 22 minutes until the onions melt into a golden sauce.',
+        timerSeconds: 1320,
+      },
+      {
+        title: 'Reduce Daghmira & Fold in Preserved Lemon & Olives',
+        instruction:
+          'Uncover the tagine, scatter in the blanched green olives, preserved lemon rind strips, and remaining fresh herbs. Simmer uncovered for 8 minutes until the onion daghmira thickens into a glossy glaze and chicken reaches 74°C (165°F).',
+        timerSeconds: 480,
+      },
+    ],
+  },
+  {
+    id: 'moroccan-lamb-prune-almond-tagine',
+    slug: 'moroccan-lamb-tagine-caramelized-prunes-and-toasted-almonds',
+    category: 'healthy-diet',
+    subcategoryId: 'high-protein-meals',
+    categoryLabelEn: 'Healthy & Diet · Moroccan Culinary Video Guide',
+    titleEn:
+      'Moroccan Lamb or Beef Tagine with Caramelized Prunes, Cinnamon & Toasted Almonds (Lham bel Barquq)',
+    subtitleEn:
+      'Tender Ras el Hanout and saffron braised lamb shoulder (or beef chuck) glazed with cinnamon-honey poached prunes, toasted blanched almonds, and sesame seeds.',
+    wordCount: 1480,
+    shortVideoConceptEn:
+      '12-second 3-stage visual clip: (1) Browning Ras el Hanout, ginger, and saffron-seasoned meat cubes with grated onion and cinnamon stick; (2) Poaching plump prunes in tagine broth with honey and cinnamon into a glossy syrup; (3) Topping tender braised meat with caramelized prunes, crispy golden almonds, and toasted sesame seeds.',
+    internalLinks: [
+      {
+        titleEn:
+          'Traditional Moroccan Chicken Tagine with Preserved Lemons & Green Olives (Djaj Mqalli)',
+        slug: 'moroccan-chicken-tagine-preserved-lemons-and-green-olives',
+        contextEn:
+          'Compare sweet-and-savory Lham bel Barquq with our citrusy, briny preserved lemon chicken tagine video guide.',
+      },
+      {
+        titleEn:
+          'Authentic Moroccan Harira Soup with Chickpeas, Lentils & Fresh Herbs',
+        slug: 'authentic-moroccan-harira-chickpea-lentil-and-herb-soup',
+        contextEn:
+          'Pair this royal Moroccan meat tagine with a warm bowl of traditional Harira soup.',
+      },
+    ],
+    introParagraphsEn: [
+      'Lham bel Barquq—braised lamb or beef with caramelized prunes and toasted almonds—is one of Morocco’s most celebrated banquet and family gathering dishes. Rooted in the historic Andalusian and Amazigh culinary traditions of Fes, Meknes, and Marrakech, this tagine showcases the Moroccan mastery of sweet-and-savory balance (known as m’assel). Rather than dumping sugar directly into the meat pot, traditional Moroccan cooks braise the meat first in a purely savory, aromatic broth of grated onions, saffron, ginger, white and black pepper, and a whole Ceylon cinnamon quill.',
+      'Only during the final stage are plump dried prunes poached in a separate ladleful of the rich tagine broth together with ground cinnamon, wildflower honey, and a drop of orange blossom water (mazhar) until they swell into glossy jewels. Topped with blanched almonds fried to a pale gold crunch and toasted sesame seeds, every bite contrasts fork-tender meat against silky onion gravy, warm spice, and crisp nutty texture.',
+    ],
+    whyThisWorksEn: [
+      'Cutting boneless lamb shoulder or beef chuck into uniform 4cm (1.5-inch) cubes ensures even collagen breakdown into meltingly tender meat.',
+      'Poaching the prunes separately in a small saucepan with a ladle of strained meat broth prevents the main onion gravy from becoming overly sweet or dark.',
+      'Frying blanched skinless almonds starting in cool oil over medium-low heat toasts them evenly from the center out without scorching the exterior.',
+      'USDA FoodData Central Nutrition (per 1 of 2 servings): 220g trimmed lamb shoulder or beef chuck (410 kcal, 45g protein) + 45g prunes & 10g honey (135 kcal, 1g protein, 29g net carbs) + 20g toasted blanched almonds & olive oil (145 kcal, 4g protein, 2g net carbs) = 690 kcal · 50g Protein · 31g Net Carbs.',
+    ],
+    chefTipsEn: [
+      'Tie your fresh cilantro and parsley sprigs together into a compact herb bundle (qabta) with kitchen twine so it infuses the braising liquid and lifts out cleanly before plating.',
+      'Wait until the meat is completely fork-tender before glazing the prunes so the braising broth has maximum gelatin and spice depth.',
+      'Always drain your golden-fried blanched almonds on paper towels and sprinkle lightly with a pinch of sea salt right before garnishing the tagine.',
+    ],
+    usdaSafetyNoteEn:
+      'USDA Food Safety Guideline: The USDA minimum safe internal temperature for lamb and beef is 63°C (145°F); for collagen-rich shoulder or chuck cuts in a tagine, braise until internal temperature reaches 88–92°C (190–198°F) for fork-tender texture.',
+    substitutions: [
+      {
+        originalEn: 'Boneless Lamb Shoulder Cubes (500g)',
+        substituteEn: '500g Boneless Beef Chuck Roast or Beef Short Rib Cubes',
+        chefNoteEn:
+          'In Moroccan kitchens, Lham bel Barquq is made equally often with well-marbled beef chuck or shank using the exact same spice ratios and braising time.',
+      },
+      {
+        originalEn: 'Moroccan Ras el Hanout Spice Blend (6g / 1.5 tsp)',
+        substituteEn:
+          '1/2 tsp ground ginger + 1/4 tsp ground cinnamon + 1/4 tsp ground coriander + 1/4 tsp ground cardamom + pinch nutmeg & allspice',
+        chefNoteEn:
+          'Replicates the warm floral aroma of artisanal Moroccan spice shop Ras el Hanout using standard pantry jars.',
+      },
+      {
+        originalEn: 'Pitted Dried Prunes (120g) & Orange Blossom Water (5ml)',
+        substituteEn:
+          '120g Dried Medjool Apricots (Mishmash) + 1/2 tsp finely grated orange zest',
+        chefNoteEn:
+          'Creates the sister Moroccan dish Lham bel Mishmash (Lamb with Caramelized Apricots) with the same honey-cinnamon glazing method.',
+      },
+    ],
+    faqs: [
+      {
+        questionEn:
+          'Should I brown the lamb or beef at high heat before simmering the tagine?',
+        answerEn:
+          'Traditional Moroccan tagine technique actually starts with a gentle 5-minute sweat of the meat, grated onions, olive oil, and spices over medium-low heat rather than an aggressive high-heat sear. This prevents the ground ginger, saffron, and turmeric from turning bitter.',
+      },
+      {
+        questionEn:
+          'Can I prepare Lham bel Barquq a day ahead for a dinner party?',
+        answerEn:
+          'Yes! Braised Moroccan lamb or beef tagine tastes even richer the next day. Store the meat and onion sauce in one airtight container and the caramelized prunes and toasted almonds separately at 4°C (39°F). Reheat gently and garnish with the crunchy almonds just before serving.',
+      },
+      {
+        questionEn:
+          'What do you serve alongside Moroccan lamb tagine with prunes?',
+        answerEn:
+          'Serve hot straight from the tagine vessel with crusty Moroccan khobz (semolina flatbread) for scooping up the saffron-onion sauce, or spooned over fluffy steamed couscous.',
+      },
+    ],
+    stepGalleryImages: [
+      '/images/action_searing_skillet_butter_1795530068462.jpg',
+      '/images/hero_cookreel_studio_1795527112508.jpg',
+      '/images/recipe_moroccan_lamb_prune_tagine.jpg',
+    ],
+    authorName: 'CookReel Editorial',
+    authorRoleEn: 'Culinary Editorial Desk',
+    prepMinutes: 15,
+    cookMinutes: 55,
+    calories: 690,
+    proteinGrams: 50,
+    netCarbsGrams: 31,
+    videoDuration: '0:12',
+    videoUrl: '/media-clips/moroccan-lamb-prune-toasted-almond-tagine.mp4',
+    image: '/images/recipe_moroccan_lamb_prune_tagine.jpg',
+    gearItem: {
+      id: 'gear-dutch-oven-braiser',
+      nameEn: '4-Quart Heavy Cast-Iron Tagine & Slow Braising Cocotte',
+      brand: 'Staub Culinary',
+      priceUsd: 175,
+      affiliateStore: 'Culinary Gear Partner',
+      image: '/images/gear_cast_iron_skillet_1795527125638.jpg',
+    },
+    ingredientsEn: [
+      {
+        item: 'Boneless lamb shoulder or beef chuck roast, cut into 4cm cubes',
+        amount: 500,
+        unit: 'g',
+      },
+      {
+        item: 'Yellow onions, finely grated or minced',
+        amount: 250,
+        unit: 'g',
+      },
+      {
+        item: 'Ras el Hanout + ground ginger + ground turmeric + black pepper',
+        amount: 12,
+        unit: 'g',
+      },
+      {
+        item: 'Whole Ceylon cinnamon stick + pinch of saffron threads in 250ml warm water',
+        amount: 250,
+        unit: 'ml',
+      },
+      {
+        item: 'Pitted dried prunes (plump variety)',
+        amount: 120,
+        unit: 'g',
+      },
+      {
+        item: 'Wildflower honey + 1/2 tsp ground cinnamon + 5ml orange blossom water',
+        amount: 25,
+        unit: 'g',
+      },
+      {
+        item: 'Blanched skinless whole almonds & 10g white sesame seeds',
+        amount: 50,
+        unit: 'g',
+      },
+      {
+        item: 'Extra-virgin olive oil & tied bundle of fresh cilantro/parsley',
+        amount: 25,
+        unit: 'ml',
+      },
+    ],
+    stepsEn: [
+      {
+        title: 'Sweat Spiced Meat, Grated Onions & Saffron',
+        instruction:
+          'In a heavy Dutch oven or tagine base over medium-low heat, combine the lamb or beef cubes, grated onions, olive oil, minced garlic, Ras el Hanout, ground ginger, turmeric, and whole cinnamon stick. Stir gently for 5 minutes until fragrant.',
+        timerSeconds: 300,
+      },
+      {
+        title: 'Slow Covered Braise with Herb Bundle',
+        instruction:
+          'Pour in the 250ml warm saffron water and nestle the tied cilantro-parsley bundle into the pot. Cover tightly and simmer on low heat for 40 minutes until the meat is fork-tender and the onion sauce is rich and golden.',
+        timerSeconds: 2400,
+      },
+      {
+        title: 'Caramelize Prunes in Honey-Cinnamon Broth (M’assel)',
+        instruction:
+          'Place the pitted prunes in a small saucepan with 100ml of strained broth from the tagine, ground cinnamon, wildflower honey, and orange blossom water. Simmer gently for 8 minutes until the prunes plump and the liquid reduces to a shiny glaze.',
+        timerSeconds: 480,
+      },
+      {
+        title: 'Toast Blanched Almonds & Plate with Sesame Seeds',
+        instruction:
+          'Lightly pan-toast the blanched almonds in a teaspoon of oil over medium-low heat for 2 minutes until golden. Spoon the caramelized prunes over the tender meat, scatter with crisp almonds and toasted sesame seeds, and serve warm.',
+        timerSeconds: 120,
+      },
+    ],
+  },
+  {
+    id: 'authentic-moroccan-harira-soup',
+    slug: 'authentic-moroccan-harira-chickpea-lentil-and-herb-soup',
+    category: 'healthy-diet',
+    subcategoryId: 'high-protein-meals',
+    categoryLabelEn: 'Healthy & Diet · Moroccan Culinary Video Guide',
+    titleEn:
+      'Authentic Moroccan Harira Soup with Chickpeas, Lentils, Tomatoes & Fresh Herbs',
+    subtitleEn:
+      'Velvety traditional Moroccan soup simmered with ginger, turmeric, cinnamon, celery leaves, chickpeas, and brown lentils, finished with a silky lemon-herb tedouira liaison.',
+    wordCount: 1420,
+    shortVideoConceptEn:
+      '12-second 3-stage visual clip: (1) Simmering grated tomatoes, onion, celery leaves, cilantro, parsley, ginger, turmeric, and cinnamon with chickpeas and lentils; (2) Whisking the traditional tedouira binding slurry with broken vermicelli noodles; (3) Ladling steaming velvety Harira garnished with fresh cilantro and lemon wedges.',
+    internalLinks: [
+      {
+        titleEn:
+          'Traditional Moroccan Chicken Tagine with Preserved Lemons & Green Olives (Djaj Mqalli)',
+        slug: 'moroccan-chicken-tagine-preserved-lemons-and-green-olives',
+        contextEn:
+          'Follow your bowl of traditional Harira soup with our step-by-step Moroccan chicken tagine video recipe.',
+      },
+      {
+        titleEn:
+          'Quick 15-Minute Red Lentil Soup with Lemon & Toasted Cumin',
+        slug: 'quick-15-minute-red-lentil-soup-with-lemon-and-cumin',
+        contextEn:
+          'Looking for a 15-minute weeknight lentil soup? Try our quick red lentil and toasted cumin version.',
+      },
+    ],
+    introParagraphsEn: [
+      'Harira is Morocco’s national soup—a deeply aromatic, velvety bowl of chickpeas, green or brown lentils, grated ripe tomatoes, and an abundance of fresh cilantro, flat-leaf parsley, and leafy celery heart (krafs). Served across every Moroccan home at sunset during Ramadan and enjoyed year-round on cool evenings, Harira achieves its unmistakable silky texture through a classic Moroccan culinary technique known as tedouira.',
+      'Unlike heavy roux-based Western soups, the tedouira is a light, cold-water slurry (traditionally lightly fermented or brightened with fresh lemon juice and tomato paste) whisked into the simmering pot during the final 10 minutes alongside a small handful of fine broken vermicelli (chaariya). Combined with warm ground ginger, turmeric, black pepper, and a whisper of sweet cinnamon, Harira delivers complete plant-and-broth protein with vibrant herbal freshness.',
+    ],
+    whyThisWorksEn: [
+      'Using finely chopped celery leaves and inner stalks (krafs) alongside equal parts cilantro and parsley gives Harira its authentic Moroccan botanical aroma.',
+      'Grating fresh ripe tomatoes (or pulsing whole peeled plum tomatoes) creates a smooth base without gritty skins.',
+      'Whisking the tedouira slurry slowly in a steady stream while stirring prevents lumps and gives the broth a satin sheen.',
+      'USDA FoodData Central Nutrition (per 1 of 2 large soup bowls): 120g cooked chickpeas (197 kcal, 11g protein, 24g net carbs) + 80g cooked brown lentils (93 kcal, 7g protein, 11g net carbs) + 25g vermicelli, tomatoes, olive oil & tedouira (150 kcal, 4g protein, 20g net carbs) = 440 kcal · 22g Protein · 55g Net Carbs.',
+    ],
+    chefTipsEn: [
+      'Slip the thin translucent skins off your cooked chickpeas by rubbing them gently between a clean kitchen towel—peeling the chickpeas is a classic Fassi kitchen secret for ultra-tender Harira.',
+      'Always stir the pot continuously for 60 seconds after pouring in the tedouira flour-water liaison and keep it at a gentle simmer for 8 minutes so the starch cooks out completely.',
+      'Stir in half of your fresh chopped cilantro and a squeeze of fresh lemon juice right after turning off the burner so the bright green herbal notes shine.',
+    ],
+    usdaSafetyNoteEn:
+      'USDA Food Safety Guideline: Bring the soup and bone/vegetable stock to a full rolling simmer above 74°C (165°F) for at least 8 minutes after adding the tedouira liaison and vermicelli noodles.',
+    substitutions: [
+      {
+        originalEn: 'All-Purpose Wheat Flour for Tedouira Slurry (20g)',
+        substituteEn: '20g Fine Rice Flour or Chickpea Flour (Besan) whisked in 100ml cold water',
+        chefNoteEn:
+          'Makes the Harira 100% gluten-free (also swap the wheat vermicelli for broken rice noodles or extra lentils) while maintaining the traditional silky viscosity.',
+      },
+      {
+        originalEn: 'Aged Moroccan Smen or Clarified Butter (10g)',
+        substituteEn: '15ml Extra-Virgin Olive Oil',
+        chefNoteEn:
+          'Keeps the soup completely plant-based and vegan while carrying the fat-soluble aromas of turmeric, ginger, and cinnamon.',
+      },
+      {
+        originalEn: 'Leafy Celery Heart / Krafs (60g)',
+        substituteEn: '60g Finely Diced Tender Inner Celery Stalks + Extra Flat-Leaf Parsley',
+        chefNoteEn:
+          'Always include the pale green inner leaves from a standard bunch of celery—they hold most of the essential oils needed for authentic Harira.',
+      },
+    ],
+    faqs: [
+      {
+        questionEn:
+          'Can I make Moroccan Harira soup with canned chickpeas and dried lentils?',
+        answerEn:
+          'Yes! That is our favorite weeknight workflow. Rinse and drain canned cooked chickpeas (and peel the skins if you have 2 extra minutes), while simmering dried brown or green lentils directly in the spiced tomato-herb broth for 25 minutes until tender.',
+      },
+      {
+        questionEn:
+          'Why does Harira include cinnamon in a savory tomato and lentil soup?',
+        answerEn:
+          'A small 1/2 teaspoon of ground Ceylon cinnamon—paired with ginger, turmeric, and black pepper—is the signature flavor marker of Moroccan Harira. It rounds out the acidity of the tomatoes without making the soup taste like dessert.',
+      },
+      {
+        questionEn:
+          'How do I prevent the vermicelli and tedouira from thickening too much in leftovers?',
+        answerEn:
+          'Harira naturally thickens as it cools in the refrigerator (store at 4°C for up to 4 days). Simply whisk in 60–80ml of water or warm broth when reheating to restore its velvety pouring consistency.',
+      },
+    ],
+    stepGalleryImages: [
+      '/images/hero_cookreel_studio_1795527112508.jpg',
+      '/images/action_tossing_pasta_pan_1795530070327.jpg',
+      '/images/recipe_moroccan_harira_soup.jpg',
+    ],
+    authorName: 'CookReel Editorial',
+    authorRoleEn: 'Culinary Editorial Desk',
+    prepMinutes: 15,
+    cookMinutes: 30,
+    calories: 440,
+    proteinGrams: 22,
+    netCarbsGrams: 55,
+    videoDuration: '0:12',
+    videoUrl: '/media-clips/moroccan-harira-chickpea-lentil-soup.mp4',
+    image: '/images/recipe_moroccan_harira_soup.jpg',
+    gearItem: {
+      id: 'gear-soup-pot-4qt',
+      nameEn: '4.5-Quart Heavy Enameled Cast-Iron Soup & Tagine Pot',
+      brand: 'Staub Culinary',
+      priceUsd: 165,
+      affiliateStore: 'Culinary Gear Partner',
+      image: '/images/gear_cast_iron_skillet_1795527125638.jpg',
+    },
+    ingredientsEn: [
+      {
+        item: 'Ripe plum tomatoes, grated (or 400g crushed peeled tomatoes) + 25g tomato paste',
+        amount: 425,
+        unit: 'g',
+      },
+      {
+        item: 'Cooked chickpeas, rinsed and skins gently rubbed off',
+        amount: 240,
+        unit: 'g',
+      },
+      {
+        item: 'Dried brown or green lentils, rinsed',
+        amount: 100,
+        unit: 'g',
+      },
+      {
+        item: 'Yellow onion (grated) + finely chopped leafy celery heart (krafs)',
+        amount: 180,
+        unit: 'g',
+      },
+      {
+        item: 'Finely chopped fresh cilantro & flat-leaf parsley',
+        amount: 50,
+        unit: 'g',
+      },
+      {
+        item: 'Ground ginger, ground turmeric, black pepper & 1/2 tsp ground cinnamon',
+        amount: 10,
+        unit: 'g',
+      },
+      {
+        item: 'Low-sodium vegetable or beef stock',
+        amount: 1100,
+        unit: 'ml',
+      },
+      {
+        item: 'Fine broken vermicelli noodles (chaariya) + 20g flour whisked in 80ml cold water (tedouira)',
+        amount: 55,
+        unit: 'g',
+      },
+      {
+        item: 'Extra-virgin olive oil (or 10g smen) + fresh lemon wedges for serving',
+        amount: 20,
+        unit: 'ml',
+      },
+    ],
+    stepsEn: [
+      {
+        title: 'Sauté Grated Onion, Celery Leaves & Moroccan Spices',
+        instruction:
+          'Warm olive oil (or smen) in a heavy soup pot over medium heat. Add grated onion, finely chopped leafy celery heart, ground ginger, turmeric, black pepper, and ground cinnamon. Stir for 3 minutes until aromatic.',
+        timerSeconds: 180,
+      },
+      {
+        title: 'Simmer Grated Tomatoes, Herbs, Lentils & Chickpeas',
+        instruction:
+          'Stir in the grated tomatoes, tomato paste, half of the fresh cilantro and parsley, rinsed brown lentils, peeled chickpeas, and 1.1 liters of stock. Bring to a boil, then cover and simmer over medium-low heat for 20 minutes until lentils are tender.',
+        timerSeconds: 1200,
+      },
+      {
+        title: 'Whisk in Tedouira Liaison & Broken Vermicelli',
+        instruction:
+          'Whisk 20g flour (or rice flour) with 80ml cold water and a teaspoon of lemon juice until completely smooth. Slowly pour the tedouira slurry into the simmering pot while stirring continuously, then add the broken vermicelli noodles.',
+        timerSeconds: 120,
+      },
+      {
+        title: 'Velvety Simmer & Fresh Cilantro-Lemon Finish',
+        instruction:
+          'Simmer gently for 7 minutes, stirring occasionally so the vermicelli and tedouira cook through into a silky soup above 74°C (165°F). Turn off heat, stir in the remaining fresh cilantro, and serve with lemon wedges.',
+        timerSeconds: 420,
+      },
+    ],
+  },
+  {
     id: 'crispy-salmon-skillet',
     slug: '15-minute-crispy-cast-iron-salmon-lemon-caper',
     category: 'quick-easy',

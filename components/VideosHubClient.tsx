@@ -22,6 +22,7 @@ import {
   PrimaryCategorySlug,
   SITE_ARCHITECTURE,
 } from '@/lib/cookreel-data';
+import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
 import { RecipeCard } from '@/components/RecipeCard';
 
 interface VideosHubClientProps {
@@ -271,7 +272,127 @@ export function VideosHubClient({
         </Link>
       </div>
 
-      {/* Dedicated 6 Unique Recipe Video Cards Grid */}
+      {/* Featured Moroccan Cooking Video Series & Companion Deep-Dive Topics */}
+      <section className="mb-12 rounded-2xl border-2 border-amber-800/25 bg-gradient-to-br from-amber-50/80 via-white to-[#FAF9F6] p-5 sm:p-7 shadow-xs">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-800 text-white text-xs font-mono uppercase tracking-widest font-bold mb-2">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>
+                Moroccan Culinary Video Series · 3 Step-by-Step Videos + 3 Companion Topics
+              </span>
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+              Authentic Moroccan Cooking Videos &amp; Frame-by-Frame Culinary Articles
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+              Each of our 3 Moroccan cooking videos—<strong>Djaj Mqalli</strong> (Chicken Tagine with Preserved Lemons &amp; Green Olives), <strong>Lham bel Barquq</strong> (Lamb Tagine with Caramelized Prunes &amp; Toasted Almonds), and <strong>Authentic Moroccan Harira Soup</strong>—is paired with both a complete step-by-step recipe card and an in-depth companion blog article explaining the exact techniques shown in the video.
+            </p>
+          </div>
+          <Link
+            href="/world-cuisines"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shrink-0"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+            <span>Explore All 3 Moroccan Video Articles</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {WORLD_CUISINES_BLOG_ARTICLES.filter((a) => Boolean(a.videoUrl)).map(
+            (topic, idx) => {
+              const matchedRecipe = videoRecipes.find(
+                (r) => r.slug === topic.relatedRecipeSlug
+              );
+              return (
+                <div
+                  key={topic.id}
+                  className="rounded-xl border border-amber-200/90 bg-white overflow-hidden shadow-xs flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] bg-slate-950">
+                      <video
+                        src={topic.videoUrl}
+                        poster={topic.heroImage}
+                        controls
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-slate-950/90 text-amber-300 text-[11px] font-mono font-bold border border-amber-400/30 pointer-events-none">
+                        Moroccan Video #{idx + 1} · 0:12
+                      </div>
+                    </div>
+
+                    <div className="p-4 space-y-2.5">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-amber-800 font-bold">
+                        {topic.dishNameEn} · {topic.countryOriginEn}
+                      </div>
+                      <h3 className="font-serif text-lg font-bold text-slate-900 leading-snug">
+                        {topic.relatedRecipeTitleEn}
+                      </h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {topic.subtitleEn}
+                      </p>
+
+                      {topic.videoBreakdownStagesEn && (
+                        <div className="pt-2 space-y-1.5 border-t border-slate-100">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-bold">
+                            3 Video Stages Covered in Article &amp; Recipe:
+                          </div>
+                          {topic.videoBreakdownStagesEn.map((st, sIdx) => (
+                            <div
+                              key={sIdx}
+                              className="text-[11px] text-slate-600 leading-snug flex items-start gap-1.5"
+                            >
+                              <span className="font-mono font-bold text-amber-900 shrink-0">
+                                {st.timeRange}:
+                              </span>
+                              <span>{st.title}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="p-4 pt-3 border-t border-slate-100 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2 text-xs">
+                    {matchedRecipe && (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectClip(matchedRecipe)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold transition-colors cursor-pointer"
+                      >
+                        <Play className="w-3 h-3 fill-current" />
+                        <span>Play in Theater</span>
+                      </button>
+                    )}
+                    <Link
+                      href={`/world-cuisines?topic=${topic.slug}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold transition-colors"
+                    >
+                      <BookOpen className="w-3 h-3 text-amber-300" />
+                      <span>Read Video Topic</span>
+                    </Link>
+                    <Link
+                      href={`/recipes/${topic.relatedRecipeSlug}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-700 text-white font-bold transition-colors"
+                    >
+                      <span>Full Recipe</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            }
+          )}
+        </div>
+      </section>
+
+      {/* Dedicated Unique Recipe Video Cards Grid */}
       <section className="mb-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>

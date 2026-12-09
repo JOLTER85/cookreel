@@ -18,6 +18,15 @@ export function inferRecipeCuisine(recipe: CulinaryRecipe): string {
     return 'Italian & Mediterranean';
   }
   if (
+    text.includes('moroccan') ||
+    text.includes('tagine') ||
+    text.includes('harira') ||
+    text.includes('chermoula') ||
+    text.includes('ras el hanout')
+  ) {
+    return 'Moroccan & North African';
+  }
+  if (
     text.includes('shakshuka') ||
     text.includes('mediterranean') ||
     text.includes('lentil')
