@@ -89,6 +89,11 @@ export function VideosHubClient({
     setIsMuted(v.muted);
   };
 
+  const filteredVideoRecipes =
+    selectedCategory === 'all'
+      ? videoRecipes
+      : videoRecipes.filter((r) => r.category === selectedCategory);
+
   const filteredIllustrated =
     selectedCategory === 'all'
       ? illustratedRecipes
@@ -152,7 +157,7 @@ export function VideosHubClient({
               Select Active Video Clip to Watch Now:
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {videoRecipes.map((rec, index) => {
+              {videoRecipes.slice(0, 12).map((rec, index) => {
                 const isSelected =
                   !isMainOverviewClip && activeVideoRecipe.id === rec.id;
                 return (
@@ -262,7 +267,7 @@ export function VideosHubClient({
           <strong className="text-amber-950 font-bold">
             Editorial &amp; Visual Media Disclosure:{' '}
           </strong>
-          All {videoRecipes.length + illustratedRecipes.length} recipes on CookReel are compiled by CookReel Editorial with dual Metric &amp; US Customary weights, USDA FoodData Central nutritional estimates, and USDA FSIS internal temperature guidelines. We only embed video players on the {videoRecipes.length} recipes with an exact matching visual clip; our remaining {illustratedRecipes.length} recipes are clearly labeled as Step-by-Step Illustrated Guides. Visual media across the site includes AI-assisted culinary illustrations.
+          All {videoRecipes.length + illustratedRecipes.length} recipes on CookReel are compiled by CookReel Editorial with dual Metric &amp; US Customary weights, USDA FoodData Central nutritional estimates, and USDA FSIS internal temperature guidelines. Every recipe features its own dedicated 12-second step-by-step video clip with burned-in stage instructions and 3 dish-matched visual stage views. Visual media across the site includes AI-assisted culinary illustrations.
         </div>
         <Link
           href="/about#editorial-testing-disclosure"
@@ -394,7 +399,7 @@ export function VideosHubClient({
 
       {/* Dedicated Unique Recipe Video Cards Grid */}
       <section className="mb-14">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
               Visual Technique Clips ({videoRecipes.length} Unique Recipe Videos)
@@ -403,13 +408,38 @@ export function VideosHubClient({
               Watch &amp; Cook Step-by-Step Video Guides
             </h2>
           </div>
-          <span className="text-xs font-mono text-slate-500">
-            Click any card below to play its 12-second clip or open the full recipe card
-          </span>
+
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                selectedCategory === 'all'
+                  ? 'bg-amber-800 text-white'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-800'
+              }`}
+            >
+              All Video Recipes ({videoRecipes.length})
+            </button>
+            {SITE_ARCHITECTURE.map((cat) => (
+              <button
+                key={cat.slug}
+                type="button"
+                onClick={() => setSelectedCategory(cat.slug)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                  selectedCategory === cat.slug
+                    ? 'bg-amber-800 text-white'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-800'
+                }`}
+              >
+                {cat.labelEn}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {videoRecipes.map((recipe) => {
+          {filteredVideoRecipes.map((recipe) => {
             const isCurrentlyPlaying =
               !isMainOverviewClip && activeVideoRecipe.id === recipe.id;
             return (
@@ -491,56 +521,15 @@ export function VideosHubClient({
         </div>
       </section>
 
-      {/* Complete 30 Step-by-Step Illustrated Guides Library */}
-      <section className="pt-10 border-t border-slate-200">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-amber-800 font-bold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
-                Step-by-Step Illustrated Guides ({illustratedRecipes.length} Recipes with 3 Stage Photos Each)
-              </span>
-            </span>
-            <h2 className="font-serif text-2xl font-bold text-slate-900 mt-1">
-              Browse Illustrated Recipe Guides
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                selectedCategory === 'all'
-                  ? 'bg-amber-800 text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-800'
-              }`}
-            >
-              All Illustrated ({illustratedRecipes.length})
-            </button>
-            {SITE_ARCHITECTURE.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                  selectedCategory === cat.slug
-                    ? 'bg-amber-800 text-white'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-800'
-                }`}
-              >
-                {cat.labelEn}
-              </button>
+      {illustratedRecipes.length > 0 && (
+        <section className="pt-10 border-t border-slate-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredIllustrated.map((recipe) => (
+              <RecipeCard key={recipe.id} recipe={recipe} />
             ))}
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredIllustrated.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

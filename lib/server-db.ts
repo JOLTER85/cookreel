@@ -92,8 +92,8 @@ function normalizeRecipes(rawRecipes: unknown): CulinaryRecipe[] {
 
 function getWritableDbPath(): string | null {
   const candidates = [
-    path.resolve(process.cwd(), 'data', 'cookreel-db-v11.json'),
-    path.resolve(os.tmpdir(), 'cookreel-db-v11.json'),
+    path.resolve(process.cwd(), 'data', 'cookreel-db-v12.json'),
+    path.resolve(os.tmpdir(), 'cookreel-db-v12.json'),
   ];
 
   for (const filePath of candidates) {
