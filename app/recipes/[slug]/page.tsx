@@ -7,10 +7,11 @@ import {
   SITE_ORIGIN,
   findRecipeBySlug,
   LEGACY_RECIPE_SLUG_ALIASES,
-  getAuthorProfile,
 } from '@/lib/cookreel-data';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
 import { RecipeDetailClient } from '@/components/RecipeDetailClient';
+import { readDatabase } from '@/lib/server-db';
+import { buildRecipeJsonLdNode } from '@/lib/recipe-schema';
 
 export const dynamicParams = true;
 
@@ -84,72 +85,17 @@ export default async function RecipePage({
     notFound();
   }
 
+  const db = readDatabase();
+  const approvedReviews = (db.reviews || []).filter(
+    (rev) => rev.recipeId === recipe.id && rev.status === 'approved'
+  );
+
   const relatedRecipes = COOKREEL_RECIPES.filter(
     (r) => r.category === recipe.category && r.id !== recipe.id
   ).slice(0, 3);
 
   const categoryObj = SITE_ARCHITECTURE.find((c) => c.slug === recipe.category);
-  const fullImageUrl = recipe.image.startsWith('http')
-    ? recipe.image
-    : `${SITE_ORIGIN}${recipe.image}`;
-
-  const authorProfile = getAuthorProfile(recipe.authorName);
-
-  const recipeNode: Record<string, unknown> = {
-    '@type': 'Recipe',
-    '@id': `${SITE_ORIGIN}/recipes/${recipe.slug}#recipe`,
-    name: recipe.titleEn,
-    description: recipe.subtitleEn,
-    image: [
-      fullImageUrl,
-      ...(recipe.stepGalleryImages || []).map((img) =>
-        img.startsWith('http') ? img : `${SITE_ORIGIN}${img}`
-      ),
-    ],
-    author: {
-      '@type': 'Organization',
-      name: authorProfile.name,
-      description: authorProfile.credentialsEn,
-      url: `${SITE_ORIGIN}/about`,
-    },
-    datePublished: '2026-11-24',
-    dateModified: '2026-11-28',
-    prepTime: `PT${recipe.prepMinutes}M`,
-    cookTime: `PT${recipe.cookMinutes}M`,
-    totalTime: `PT${recipe.prepMinutes + recipe.cookMinutes}M`,
-    recipeYield: '2 servings',
-    recipeCategory: categoryObj?.labelEn || 'Main Course',
-    recipeCuisine: 'International',
-    keywords: `${recipe.titleEn}, ${recipe.categoryLabelEn}, step-by-step recipe, ingredient substitutions`,
-    nutrition: {
-      '@type': 'NutritionInformation',
-      calories: `${recipe.calories} calories`,
-      proteinContent: `${recipe.proteinGrams} g`,
-      carbohydrateContent: `${recipe.netCarbsGrams} g`,
-    },
-    recipeIngredient: (recipe.ingredientsEn || []).map(
-      (i) => `${i.amount} ${i.unit} ${i.item}`
-    ),
-    recipeInstructions: (recipe.stepsEn || []).map((s, index) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      name: s.title,
-      text: s.instruction,
-      url: `${SITE_ORIGIN}/recipes/${recipe.slug}#step-${index + 1}`,
-    })),
-  };
-
-  if (recipe.videoUrl) {
-    recipeNode.video = {
-      '@type': 'VideoObject',
-      name: `${recipe.titleEn} — Step-by-Step Video Clip`,
-      description: recipe.subtitleEn,
-      thumbnailUrl: [fullImageUrl],
-      contentUrl: `${SITE_ORIGIN}${recipe.videoUrl}`,
-      uploadDate: '2026-11-24T08:00:00Z',
-      duration: 'PT12S',
-    };
-  }
+  const recipeNode = buildRecipeJsonLdNode(recipe, approvedReviews);
 
   const schemaGraph = {
     '@context': 'https://schema.org',
@@ -203,7 +149,7 @@ export default async function RecipePage({
       <main className="flex-1">
         <RecipeDetailClient
           recipe={recipe}
-          initialReviews={[]}
+          initialReviews={approvedReviews}
           relatedRecipes={relatedRecipes}
         />
       </main>

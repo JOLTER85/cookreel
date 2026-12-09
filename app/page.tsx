@@ -28,10 +28,12 @@ import {
   SITE_ARCHITECTURE,
   MEAL_PLAN_DAYS,
   COOKING_QA_KNOWLEDGE_BASE,
+  SITE_ORIGIN,
   CulinaryRecipe,
   PrimaryCategorySlug,
 } from '@/lib/cookreel-data';
 import { RecipeReview } from '@/lib/server-db';
+import { buildRecipeJsonLdNode } from '@/lib/recipe-schema';
 import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
 import { RecipeCard } from '@/components/RecipeCard';
@@ -208,8 +210,34 @@ export default function CookReelHomePage() {
     MEAL_PLAN_DAYS[activeMealDayIndex] || MEAL_PLAN_DAYS[0];
   const featuredHeroRecipe = recipes[0] || COOKREEL_RECIPES[0];
 
+  const featuredHeroReviews = reviews.filter(
+    (r) => r.recipeId === featuredHeroRecipe.id && r.status === 'approved'
+  );
+
+  const homeRecipeJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildRecipeJsonLdNode(featuredHeroRecipe, featuredHeroReviews),
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE_ORIGIN}/#recipe-carousel`,
+        name: 'CookReel Step-by-Step Video Recipes & Culinary Guides',
+        itemListElement: recipes.map((r, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SITE_ORIGIN}/recipes/${r.slug}`,
+          name: r.titleEn,
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeRecipeJsonLd) }}
+      />
       <SiteHeader
         activePath="/"
         rightSlot={
