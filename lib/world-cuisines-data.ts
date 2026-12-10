@@ -91,7 +91,282 @@ export interface WorldCuisineArticle {
   }[];
 }
 
+export const BLOG_SUBDOMAIN_ORIGIN = 'https://blog.cookreel.com';
+
 export const WORLD_CUISINES_BLOG_ARTICLES: WorldCuisineArticle[] = [
+  {
+    id: 'wc-blog-new-01',
+    slug: 'cast-iron-pan-searing-maillard-crust-and-garlic-shrimp-butter-emulsion',
+    titleEn:
+      'Cast-Iron Maillard Science: Searing Jumbo Garlic Lemon Shrimp & Crispy Skillet Medallions Without Overcooking',
+    subtitleEn:
+      'Why dry-surface preparation, staggered vegetable-and-shellfish pan timing, and charred-lemon butter deglazing create restaurant-grade Gambas al Ajillo and weeknight shrimp skillets in 15 minutes.',
+    dishNameEn: 'Mediterranean Garlic-Lemon Shrimp & Cast-Iron Zucchini',
+    countryOriginEn: 'Spain & Mediterranean Coast (Gambas al Ajillo Tradition)',
+    regionSlug: 'mediterranean-europe',
+    regionLabelEn: 'Mediterranean & Europe',
+    heroImage: '/images/recipe_garlic_shrimp_skillet.jpg',
+    videoUrl: '/media-clips/garlic-shrimp-zucchini-skillet.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: High-Heat Cast-Iron Zucchini Medallion Sear',
+        detail:
+          'Searing 1cm zucchini medallions undisturbed in a preheated cast-iron skillet for 3 minutes until caramelized golden-brown on the flat faces while remaining crisp-tender inside.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: 90-Second Jumbo Shrimp Crust & Temperature Control',
+        detail:
+          'Laying paper-towel-dried, seasoned jumbo shrimp in a single uncrowded layer for 90 seconds per side until the exterior turns coral-gold and the internal center hits 63°C (145°F).',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Charred-Lemon Garlic Butter Pan Emulsion',
+        detail:
+          'Deglazing the skillet off direct high heat with crushed garlic, foaming unsalted butter, squeezed charred lemon halves, and chopped flat-leaf parsley.',
+      },
+    ],
+    readingMinutes: 7,
+    prepAndCookSummaryEn: '15 Mins Total · Staggered Cast-Iron Sear & Emulsion',
+    usdaSafetyTempEn:
+      'Cook shrimp until opaque and pearly with an internal temperature of 63°C (145°F) per USDA guidelines',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'From the tapas bars of Madrid and Andalusia—where clay cazuelas of Gambas al Ajillo arrive at the table still bubbling with garlic, olive oil, and guindilla chili—to coastal Italian and Provençal bistros, quick-seared shellfish paired with sweet summer squash is a masterclass in high-heat timing. Because jumbo shrimp contain very little connective collagen and coagulate rapidly above 60°C (140°F), a difference of just 60 seconds separates a snappy, juicy shrimp from a tough, rubbery one.',
+      'The most common mistake in home kitchens is tossing raw zucchini and raw shrimp into the same skillet at the same time. Zucchini is over 94% water; as soon as salt touches cut zucchini, osmosis draws moisture into the pan, flooding the cooking surface and steaming the shrimp instead of searing them.',
+      'In our step-by-step video and recipe guide, we solve this with staggered cast-iron searing: blistering the zucchini medallions first over high heat while uncrowded, transferring them briefly to a warm plate, searing thoroughly dried shrimp for 90 seconds per side, and finally bringing everything together in a 45-second charred-lemon and garlic butter emulsion.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Freshly Minced Garlic Cloves (added during the final 60 seconds so they turn golden, never bitter)',
+        'Charred Eureka or Meyer Lemon Halves (caramelized citric acid & peel oils)',
+        'Crushed Red Pepper Flakes, Smoked Spanish Paprika & Cracked Black Pepper',
+        'Fresh Flat-Leaf Italian Parsley, Extra-Virgin Olive Oil & Unsalted Dairy Butter',
+      ],
+      flavorBalanceNoteEn:
+        'Sweet caramelized shellfish and blistered zucchini balanced by pungent golden garlic, smoky chili warmth, and caramelized charred-lemon acidity.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Dry Shellfish Thoroughly & Season Immediately Before Searing',
+        detail:
+          'Press peeled jumbo shrimp between double-layered paper towels until completely dry. Surface water consumes thermal energy to evaporate before Maillard browning can begin.',
+      },
+      {
+        title: 'Char Cut Lemon Halves Cut-Side Down in the Skillet',
+        detail:
+          'Place halved lemons cut-side down alongside the shrimp for 2 minutes. The sugars in the lemon juice caramelize against the hot cast iron, mellowing sharp acidity into a complex citrus glaze.',
+      },
+      {
+        title: 'Add Minced Garlic Only in the Final 60 Seconds',
+        detail:
+          'Minced garlic burns quickly in a hot cast-iron pan; stir it in with cold butter right as you lower the burner so the melting butter cools the pan to the ideal 135°C (275°F) aromatic infusion zone.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Raw Peeled Jumbo Shrimp (400g)',
+        homeKitchenSwap: '400g Sea Scallops or Firm 2cm Salmon Cubes',
+        ratioAndNote:
+          '1:1 weight replacement; sear sea scallops or salmon cubes 90–120 seconds per side to 63°C (145°F).',
+      },
+      {
+        traditionalIngredient: 'Unsalted Dairy Butter (30g)',
+        homeKitchenSwap: '30ml Extra-Virgin Spanish Olive Oil',
+        ratioAndNote:
+          '1:1 swap that creates a 100% dairy-free authentic Spanish Gambas al Ajillo pan sauce.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Serve sizzling straight from the cast-iron skillet with crusty toasted baguette or sourdough slices to soak up the garlic-lemon butter pan juices.',
+    relatedRecipeSlug: '15-minute-garlic-shrimp-zucchini-skillet',
+    relatedRecipeTitleEn: '15-Minute Garlic Lemon Shrimp & Crisp Zucchini Skillet',
+  },
+  {
+    id: 'wc-blog-new-02',
+    slug: 'levantine-and-anatolian-red-lentil-soup-toasted-cumin-tadka-and-velvety-emulsion',
+    titleEn:
+      'The Art of Levantine & Anatolian Red Lentil Soup (Shorbat Adas): Blooming Whole Cumin in Olive Oil & Natural Starch Silkiness',
+    subtitleEn:
+      'How split red lentils transform from dry pantry legumes into a velvety, cream-free golden soup in 15 minutes through starch gelatinization and warm cumin-turmeric oil tempering.',
+    dishNameEn: 'Levantine Golden-Red Lentil & Toasted Cumin Soup',
+    countryOriginEn: 'Levant, Turkey (Mercimek Çorbası) & Eastern Mediterranean',
+    regionSlug: 'middle-east-north-africa',
+    regionLabelEn: 'Middle East & North Africa',
+    heroImage: '/images/recipe_golden_lentil_soup.jpg',
+    videoUrl: '/media-clips/golden-red-lentil-soup.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: Aromatic Soffritto & Whole-Cumin Oil Blooming',
+        detail:
+          'Sweating finely diced yellow onion, sweet carrot, and garlic in extra-virgin olive oil, then blooming toasted cumin and golden turmeric for 45 seconds to release fat-soluble essential oils.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: Rapid 12-Minute Split Red Lentil Gelatinization',
+        detail:
+          'Simmering rinsed split red lentils in savory vegetable stock until the hull-free legumes collapse into a naturally creamy, velvety golden puree without a drop of dairy cream.',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Bright Lemon Juice, Toasted Cumin Drizzle & Fresh Cilantro',
+        detail:
+          'Finishing the steaming bowl off the heat with freshly squeezed lemon juice, a swirl of fruity olive oil, toasted cumin seeds, and chopped green cilantro.',
+      },
+    ],
+    readingMinutes: 6,
+    prepAndCookSummaryEn: '15 Mins Total · One-Pot Starch Emulsion & Spice Bloom',
+    usdaSafetyTempEn:
+      'Maintain a full rolling simmer above 74°C (165°F) for at least 12 minutes until lentils are completely tender',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'Across the Eastern Mediterranean—from Beirut, Damascus, and Amman where Shorbat Adas warms winter tables, to Istanbul’s lokantas serving steaming bowls of Mercimek Çorbası—split red lentil soup is one of the oldest and most nourishing dishes in human culinary history. Unlike whole brown or green lentils that retain their fibrous outer seed coat and hold their shape for 30 minutes of simmering, split red lentils have been hulled and halved.',
+      'Because the outer husk is removed, split red lentils require zero soaking and undergo rapid starch gelatinization in just 12 minutes of simmering. As the lentil granules absorb hot stock and swell, whisking the pot vigorously (or pulsing briefly with an immersion blender) creates a rich, satin-smooth emulsion that rivals heavy cream soups while delivering 18 grams of plant protein and soluble dietary fiber per bowl.',
+      'The culinary secret that elevates a simple pot of lentils into an aromatic masterpiece is two-stage seasoning: first blooming ground cumin, coriander, and turmeric in warm olive oil before adding the broth, and second, stirring in fresh lemon juice right after turning off the burner so the vitamin-rich citrus brightness lifts the earthy legumes.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Toasted Whole & Ground Cumin Seeds (Kamoun) & Golden Turmeric',
+        'Sweet Yellow Onion, Finely Diced Carrot & Crushed Garlic Cloves',
+        'Fruity First-Press Extra-Virgin Olive Oil & Fresh Lemon Juice',
+        'Fresh Chopped Cilantro or Flat-Leaf Parsley & Cracked Black Pepper',
+      ],
+      flavorBalanceNoteEn:
+        'Earthy, nutty split red lentils and sweet carrot balanced by warm toasted cumin aroma and a bright, mouth-watering fresh lemon finish.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Rinse Split Red Lentils in Cold Water Until Clear',
+        detail:
+          'Place dry red lentils in a fine-mesh strainer and rinse under cold running water for 30 seconds to remove surface dust and excess loose starch that can cause foaming.',
+      },
+      {
+        title: 'Bloom Cumin & Turmeric in Hot Olive Oil Before Adding Liquid',
+        detail:
+          'Cuminaldehyde (the primary aromatic compound in cumin) and curcumin in turmeric are fat-soluble; toasting them in warm olive oil for 45 seconds multiplies their fragrance.',
+      },
+      {
+        title: 'Add Lemon Juice Only After Lentils Are Fully Soft',
+        detail:
+          'Acid slows down the breakdown of pectin in legumes; wait until the 12-minute simmer is finished before stirring in fresh lemon juice.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Split Red Lentils (220g)',
+        homeKitchenSwap: '220g Split Yellow Lentils (Moong Dal or Yellow Split Peas)',
+        ratioAndNote:
+          'Split yellow moong dal cooks in the same 12–15 minute window; whole brown lentils require 25–30 minutes.',
+      },
+      {
+        traditionalIngredient: 'Vegetable Stock (900ml)',
+        homeKitchenSwap: '900ml Water + 1 tbsp Olive Oil + 1 Bay Leaf + Extra Grated Carrot',
+        ratioAndNote:
+          'Creates a clean, restaurant-quality vegetable bouillon directly in the soup pot.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Serve piping hot drizzled with extra-virgin olive oil, a pinch of toasted cumin or Aleppo pepper, lemon wedges, and warm pita or crusty sourdough bread.',
+    relatedRecipeSlug: 'quick-15-minute-red-lentil-soup-with-lemon-and-cumin',
+    relatedRecipeTitleEn: 'Quick 15-Minute Red Lentil Soup with Lemon & Toasted Cumin',
+  },
+  {
+    id: 'wc-blog-new-03',
+    slug: 'european-dark-chocolate-ganache-emulsions-and-cast-iron-caramelized-fruit-crisps',
+    titleEn:
+      'Artisanal Chocolate Ganache Emulsions & Skillet Fruit Crisps: 70% Cocoa Water-in-Fat Physics and Brown-Butter Pecan Streusel',
+    subtitleEn:
+      'Mastering two iconic dessert techniques—how to pour a mirror-smooth no-bake 70% dark chocolate ganache tart without splitting, and how to bake a bubbling Honeycrisp apple pecan crisp in cast iron.',
+    dishNameEn: '70% Dark Chocolate Ganache Tart & Warm Apple-Pecan Skillet Crisp',
+    countryOriginEn: 'France, Belgium & New England Artisan Bakeries',
+    regionSlug: 'mediterranean-europe',
+    regionLabelEn: 'Mediterranean & Europe',
+    heroImage: '/images/recipe_chocolate_pecan_dessert.jpg',
+    videoUrl: '/media-clips/dark-chocolate-ganache-tart.mp4',
+    videoBreakdownStagesEn: [
+      {
+        timeRange: '0:00 – 0:04',
+        title: 'Stage 1: Pressing the Toasted Walnut, Cocoa & Medjool Date Tart Shell',
+        detail:
+          'Pulsing toasted walnuts, raw cacao powder, pinch of sea salt, and soft Medjool dates into a cohesive crumb and pressing it firmly into a fluted tart ring.',
+      },
+      {
+        timeRange: '0:04 – 0:08',
+        title: 'Stage 2: Center-Out Emulsification of 70% Dark Chocolate Ganache',
+        detail:
+          'Pouring warm liquid over finely chopped 70% dark couverture chocolate, resting 90 seconds, and stirring in small concentric circles from the center outward to form a glossy emulsion.',
+      },
+      {
+        timeRange: '0:08 – 0:12',
+        title: 'Stage 3: Silky Chilled Slice with Fresh Berries & Flaky Sea Salt',
+        detail:
+          'Garnishing the velvety set chocolate tart with fresh blackberries, blueberries, raspberries, dark chocolate curls, and Maldon flaky sea salt.',
+      },
+    ],
+    readingMinutes: 7,
+    prepAndCookSummaryEn: '20 Mins Active Prep · Ganache Emulsion & Skillet Bake',
+    usdaSafetyTempEn:
+      'Chill ganache tarts at 4°C (39°F) for 2 hours to set safely; bake apple crisps to 96°C (205°F) bubbling center',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    authorName: 'CookReel Editorial',
+    culturalHistoryParagraphsEn: [
+      'In classical French and Belgian chocolaterie, ganache is revered as the foundation of truffles, glazes, and tarts. Chemically, a dark chocolate ganache is an oil-in-water emulsion where microscopic droplets of cocoa butter are suspended uniformly inside a warm liquid phase. When home bakers stir chocolate too aggressively with a balloon whisk or overheat the chocolate above 55°C (131°F), the cocoa butter separates into a greasy, grainy puddle.',
+      'To guarantee a mirror-glossy, truffle-smooth 70% dark chocolate ganache tart every single time, chop the chocolate bars finely with a serrated knife so they melt rapidly at 45°C (113°F), let the warm cream or coconut cream sit over the chocolate untouched for 90 seconds, and then stir gently with a silicone spatula in small concentric circles starting strictly in the center of the bowl until an elastic core forms and spreads outward.',
+      'Alongside cool, velvety dark chocolate tarts, warm cast-iron skillet fruit crisps—made by pre-caramelizing tart-sweet Honeycrisp apples in foaming cinnamon butter on the stovetop before topping with a toasted pecan and rolled-oat streusel—offer the ultimate textural contrast for dinner parties and holiday tables.',
+    ],
+    flavorProfileAndSpicesEn: {
+      keyAromatics: [
+        'Finely Chopped 70% Dark Couverture Chocolate & Espresso Powder',
+        'Toasted Walnuts, Pecans, Medjool Dates & Flaky Maldon Sea Salt',
+        'Ceylon Cinnamon, Madagascar Vanilla Bean & Browned Cultured Butter',
+        'Fresh Tart Blackberries, Raspberries, Blueberries & Crisp Honeycrisp Apples',
+      ],
+      flavorBalanceNoteEn:
+        'Bittersweet 70% roasted cacao depth heightened by a whisper of espresso and flaky sea salt, balanced by bright fresh berries and toasted nut crunch.',
+    },
+    signatureTechniqueStepsEn: [
+      {
+        title: 'Use the Concentric-Center Stirring Method for Ganache',
+        detail:
+          'Never whip ganache with a wire whisk, which traps air bubbles and dulls the shine. Use a rubber spatula in small circles in the center of the bowl to build a stable emulsion.',
+      },
+      {
+        title: 'Toast Walnuts & Pecans Dry for 4 Minutes Before Using',
+        detail:
+          'Warming nuts in a dry skillet over medium-low heat for 4 minutes until fragrant drives off residual moisture and unlocks deep roasted flavor in both tart crusts and streusels.',
+      },
+      {
+        title: 'Slice Chocolate Tarts With a Hot, Wiped Chef Knife',
+        detail:
+          'Dip a thin chef knife in tall hot water and wipe dry with a towel between every cut to achieve clean, patisserie-sharp slices.',
+      },
+    ],
+    pantrySubstitutionsEn: [
+      {
+        traditionalIngredient: 'Heavy Whipping Cream in Ganache (180ml)',
+        homeKitchenSwap: '180ml Full-Fat Canned Coconut Cream (Dairy-Free / Vegan)',
+        ratioAndNote:
+          '1:1 volume swap that produces an equally glossy, rich dark chocolate ganache with zero dairy.',
+      },
+      {
+        traditionalIngredient: 'Rolled Oats in Apple Crisp Streusel (90g)',
+        homeKitchenSwap: '90g Certified Gluten-Free Rolled Oats or Sliced Almonds',
+        ratioAndNote:
+          '1:1 gram replacement for a 100% gluten-free skillet apple pecan crisp.',
+      },
+    ],
+    servingAndPairingNoteEn:
+      'Let the chilled dark chocolate ganache tart sit at room temperature for 10 minutes before slicing, or serve the warm skillet apple crisp topped with a scoop of vanilla bean ice cream.',
+    relatedRecipeSlug: 'no-bake-dark-chocolate-avocado-truffle-tart',
+    relatedRecipeTitleEn: 'No-Bake 70% Dark Chocolate Ganache Tart with Toasted Walnut Crust',
+  },
   {
     id: 'wc-morocco-01',
     slug: 'moroccan-djaj-mqalli-chicken-tagine-preserved-lemons-olives-video-guide',

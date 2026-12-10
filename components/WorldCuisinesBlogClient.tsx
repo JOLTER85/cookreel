@@ -705,7 +705,7 @@ export function WorldCuisinesBlogClient() {
                   <strong>Serving Tradition:</strong>{' '}
                   {activeArticle.servingAndPairingNoteEn}
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 space-y-2">
                   <Link
                     href={`/recipes/${activeArticle.relatedRecipeSlug}`}
                     className="w-full py-3 px-4 rounded-lg bg-amber-800 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
@@ -714,6 +714,15 @@ export function WorldCuisinesBlogClient() {
                       Open Recipe: {activeArticle.relatedRecipeTitleEn}
                     </span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                  <Link
+                    href={`/blog/${activeArticle.slug}`}
+                    className="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-mono font-bold flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>
+                      Standalone URL: blog.cookreel.com/{activeArticle.slug.slice(0, 28)}...
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
               </div>
@@ -726,10 +735,10 @@ export function WorldCuisinesBlogClient() {
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="font-serif text-2xl font-bold text-slate-900">
-            All World Cuisines &amp; Iconic Dish Articles ({filteredArticles.length})
+            All Blog Articles on blog.cookreel.com ({filteredArticles.length})
           </h3>
           <span className="text-xs font-mono text-slate-500">
-            Click any article card to read the full culinary breakdown above
+            Click any article card to read above or open its standalone blog.cookreel.com page
           </span>
         </div>
 
@@ -773,7 +782,12 @@ export function WorldCuisinesBlogClient() {
 
                   <div className="p-4 space-y-2">
                     <h4 className="font-serif text-base font-bold text-slate-900 leading-snug line-clamp-2">
-                      {article.titleEn}
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="hover:text-amber-800 transition-colors"
+                      >
+                        {article.titleEn}
+                      </Link>
                     </h4>
                     <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                       {article.subtitleEn}
@@ -799,16 +813,25 @@ export function WorldCuisinesBlogClient() {
                         : 'bg-amber-800 hover:bg-amber-700 text-white'
                     }`}
                   >
-                    {isCurrentlyReading ? 'Currently Reading' : 'Read Article'}
+                    {isCurrentlyReading ? 'Reading Above' : 'Read Here'}
                   </button>
 
-                  <Link
-                    href={`/recipes/${article.relatedRecipeSlug}`}
-                    className="text-xs font-bold text-amber-800 hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Recipe</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="flex items-center gap-2.5">
+                    <Link
+                      href={`/blog/${article.slug}`}
+                      className="text-xs font-mono font-bold text-slate-700 hover:text-amber-800 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      <span>Article URL</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                    <Link
+                      href={`/recipes/${article.relatedRecipeSlug}`}
+                      className="text-xs font-bold text-amber-800 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      <span>Recipe</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             );

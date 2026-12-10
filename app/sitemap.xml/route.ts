@@ -5,6 +5,7 @@ import {
   SITE_ORIGIN,
   HERO_FEATURED_VIDEO_URL,
 } from '@/lib/cookreel-data';
+import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -132,8 +133,17 @@ export async function GET() {
       ],
     },
     {
+      url: `${SITE_ORIGIN}/blog`,
+      lastModified: '2026-12-10T08:00:00.000Z',
+      changeFrequency: 'daily',
+      priority: '0.95',
+      images: [
+        `${SITE_ORIGIN}/images/recipe_moroccan_chicken_tagine.jpg`,
+      ],
+    },
+    {
       url: `${SITE_ORIGIN}/world-cuisines`,
-      lastModified: '2026-11-30T08:00:00.000Z',
+      lastModified: '2026-12-10T08:00:00.000Z',
       changeFrequency: 'weekly',
       priority: '0.9',
       images: [
@@ -214,7 +224,33 @@ export async function GET() {
     return entry;
   });
 
-  const allEntries = [...staticPages, ...categoryUrls, ...recipeUrls]
+  const blogArticleUrls: SitemapUrlItem[] = WORLD_CUISINES_BLOG_ARTICLES.map((art) => {
+    const entry: SitemapUrlItem = {
+      url: `${SITE_ORIGIN}/blog/${encodeURIComponent(art.slug)}`,
+      lastModified: `${art.publishedDate}T08:00:00.000Z`,
+      changeFrequency: 'weekly',
+      priority: '0.88',
+      images: [`${SITE_ORIGIN}${art.heroImage}`],
+    };
+
+    if (art.videoUrl) {
+      entry.videos = [
+        {
+          title: `${art.titleEn} — Step-by-Step Cooking Video`,
+          description: art.subtitleEn,
+          thumbnail_loc: `${SITE_ORIGIN}${art.heroImage}`,
+          content_loc: `${SITE_ORIGIN}${art.videoUrl}`,
+          duration: 12,
+          publication_date: `${art.publishedDate}T08:00:00Z`,
+          family_friendly: 'yes',
+        },
+      ];
+    }
+
+    return entry;
+  });
+
+  const allEntries = [...staticPages, ...categoryUrls, ...recipeUrls, ...blogArticleUrls]
     .map(renderUrlEntry)
     .join('\n');
 

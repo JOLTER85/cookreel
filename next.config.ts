@@ -207,6 +207,30 @@ export default function createNextConfig(phase: string): NextConfig {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/',
+        has: [
+          {
+            type: 'host',
+            value: 'blog.cookreel.com',
+          },
+        ],
+        destination: '/blog',
+      },
+      {
+        source: '/:slug((?!api|_next|images|media-clips|assets|blog|recipes|category|videos|world-cuisines|substitutions|qa|about|contact|privacy|terms|favicon\\.ico|sitemap\\.xml|video-sitemap\\.xml|robots\\.txt)[^/]+)',
+        has: [
+          {
+            type: 'host',
+            value: 'blog.cookreel.com',
+          },
+        ],
+        destination: '/blog/:slug',
+      },
+    ];
+  },
   output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, { dev }) => {
