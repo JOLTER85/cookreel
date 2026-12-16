@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ChevronRight, Globe } from 'lucide-react';
 import { SITE_ORIGIN } from '@/lib/cookreel-data';
 import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
+import { readDatabase } from '@/lib/server-db';
+import { buildBlogHubRichSchemaGraph } from '@/lib/recipe-schema';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
 import { WorldCuisinesBlogClient } from '@/components/WorldCuisinesBlogClient';
 
@@ -45,60 +47,16 @@ export const metadata: Metadata = {
 };
 
 export default function WorldCuisinesPage() {
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Blog',
-        '@id': `${SITE_ORIGIN}/world-cuisines#blog`,
-        name: 'CookReel Famous World Cuisines & Global Culinary Blog',
-        description:
-          'Editorial articles exploring the history, regional spice balances, food science, and home-kitchen adaptations of famous international dishes.',
-        url: `${SITE_ORIGIN}/world-cuisines`,
-        publisher: {
-          '@type': 'Organization',
-          name: 'CookReel',
-          url: SITE_ORIGIN,
-        },
-        blogPost: WORLD_CUISINES_BLOG_ARTICLES.map((art) => ({
-          '@type': 'BlogPosting',
-          '@id': `${SITE_ORIGIN}/world-cuisines#${art.slug}`,
-          headline: art.titleEn,
-          description: art.subtitleEn,
-          image: [`${SITE_ORIGIN}${art.heroImage}`],
-          datePublished: art.publishedDate,
-          dateModified: art.updatedDate,
-          author: {
-            '@type': 'Organization',
-            name: 'CookReel Editorial',
-            url: `${SITE_ORIGIN}/about`,
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'CookReel',
-            url: SITE_ORIGIN,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_ORIGIN,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'World Cuisines Blog',
-            item: `${SITE_ORIGIN}/world-cuisines`,
-          },
-        ],
-      },
-    ],
-  };
+  const db = readDatabase();
+  const approvedReviews = (db.reviews || []).filter(
+    (r) => r.status === 'approved'
+  );
+
+  const blogSchema = buildBlogHubRichSchemaGraph(
+    WORLD_CUISINES_BLOG_ARTICLES,
+    approvedReviews,
+    '/world-cuisines'
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">

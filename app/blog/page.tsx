@@ -11,10 +11,9 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { SITE_ORIGIN } from '@/lib/cookreel-data';
-import {
-  BLOG_SUBDOMAIN_ORIGIN,
-  WORLD_CUISINES_BLOG_ARTICLES,
-} from '@/lib/world-cuisines-data';
+import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
+import { readDatabase } from '@/lib/server-db';
+import { buildBlogHubRichSchemaGraph } from '@/lib/recipe-schema';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
 import { WorldCuisinesBlogClient } from '@/components/WorldCuisinesBlogClient';
 
@@ -57,65 +56,16 @@ export const metadata: Metadata = {
 
 export default function CookReelBlogSubdomainHubPage() {
   const newArticles = WORLD_CUISINES_BLOG_ARTICLES.slice(0, 3);
+  const db = readDatabase();
+  const approvedReviews = (db.reviews || []).filter(
+    (r) => r.status === 'approved'
+  );
 
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Blog',
-        '@id': `${BLOG_SUBDOMAIN_ORIGIN}/#blog`,
-        mainEntityOfPage: `${SITE_ORIGIN}/blog`,
-        name: 'CookReel Culinary Blog (blog.cookreel.com)',
-        alternateName: 'blog.cookreel.com',
-        description:
-          'Official CookReel Culinary Blog featuring in-depth articles on world dishes, Moroccan tagines & Harira video breakdowns, cast-iron searing science, and 1:1 ingredient substitutions.',
-        url: `${SITE_ORIGIN}/blog`,
-        sameAs: [BLOG_SUBDOMAIN_ORIGIN, `${SITE_ORIGIN}/world-cuisines`],
-        publisher: {
-          '@type': 'Organization',
-          name: 'CookReel',
-          url: SITE_ORIGIN,
-        },
-        blogPost: WORLD_CUISINES_BLOG_ARTICLES.map((art) => ({
-          '@type': 'BlogPosting',
-          '@id': `${SITE_ORIGIN}/blog/${art.slug}#article`,
-          url: `${SITE_ORIGIN}/blog/${art.slug}`,
-          headline: art.titleEn,
-          description: art.subtitleEn,
-          image: [`${SITE_ORIGIN}${art.heroImage}`],
-          datePublished: art.publishedDate,
-          dateModified: art.updatedDate,
-          author: {
-            '@type': 'Organization',
-            name: 'CookReel Editorial',
-            url: `${SITE_ORIGIN}/about`,
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'CookReel',
-            url: SITE_ORIGIN,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home (cookreel.com)',
-            item: SITE_ORIGIN,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Culinary Blog (blog.cookreel.com)',
-            item: `${SITE_ORIGIN}/blog`,
-          },
-        ],
-      },
-    ],
-  };
+  const blogSchema = buildBlogHubRichSchemaGraph(
+    WORLD_CUISINES_BLOG_ARTICLES,
+    approvedReviews,
+    '/blog'
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
@@ -168,18 +118,20 @@ export default function CookReelBlogSubdomainHubPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-2 shrink-0 max-w-sm">
+              <div className="rounded-xl bg-slate-900 border border-slate-800 p-4 space-y-2.5 shrink-0 max-w-sm">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5" />
-                  <span>Direct Blog Portal Address</span>
+                  <span>Direct Blog Portal &amp; Subdomain Routing</span>
                 </div>
-                <div className="font-mono text-xs sm:text-sm font-bold text-white bg-slate-950 px-3 py-2 rounded-lg border border-slate-800 flex items-center justify-between gap-2">
-                  <span>https://blog.cookreel.com</span>
+                <Link
+                  href="/blog"
+                  className="font-mono text-xs sm:text-sm font-bold text-white bg-slate-950 hover:border-amber-500 px-3 py-2 rounded-lg border border-slate-800 flex items-center justify-between gap-2 transition-colors"
+                >
+                  <span>cookreel.com/blog ↔ blog.cookreel.com</span>
                   <ExternalLink className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                </div>
+                </Link>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Accessible directly via <code className="text-amber-200">blog.cookreel.com</code> or{' '}
-                  <code className="text-amber-200">cookreel.com/blog</code> with standalone article links below.
+                  Active immediately at <Link href="/blog" className="text-amber-300 underline font-mono">cookreel.com/blog</Link>. To enable external subdomain access at <code className="text-amber-200">https://blog.cookreel.com</code>, add a DNS <code className="text-emerald-300">CNAME</code> record for <code className="text-emerald-300">blog</code> pointing to <code className="text-emerald-300">cookreel.com</code> in your domain DNS &amp; hosting settings.
                 </p>
               </div>
             </div>

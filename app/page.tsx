@@ -625,33 +625,42 @@ export default function CookReelHomePage() {
           </div>
         </section>
 
-        {/* WORLD CUISINES & GLOBAL FOOD BLOG PREVIEW SECTION */}
+        {/* BLOG.COOKREEL.COM & WORLD CUISINES GLOBAL FOOD BLOG PREVIEW SECTION */}
         <section className="py-12 bg-[#FAF9F6] border-b border-slate-200/80">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold mb-1.5">
-                  <Globe className="w-4 h-4" />
+                  <BookOpen className="w-4 h-4" />
                   <span>
-                    Global Culinary Heritage · {WORLD_CUISINES_BLOG_ARTICLES.length} In-Depth World Dish Articles
+                    blog.cookreel.com · {WORLD_CUISINES_BLOG_ARTICLES.length} Complete Culinary &amp; Food Science Articles
                   </span>
                 </div>
                 <h2 className="font-serif text-3xl font-bold text-slate-900">
-                  Famous World Cuisines &amp; Global Food Blog
+                  CookReel Culinary Blog (blog.cookreel.com) &amp; World Cuisines
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-                  Explore the cultural history, authentic spice balances, regional techniques, and 1:1 home-kitchen ingredient swaps behind iconic dishes from Italy, North Africa, France, Thailand, India, Japan, and Mexico—or write your own global dish article.
+                  Read our 3 newest food science &amp; video articles (Cast-Iron Garlic Lemon Shrimp Maillard Science, Levantine Golden-Red Lentil Soup, and 70% Dark Chocolate Ganache Emulsions), 3 Moroccan cooking video deep dives, and 8 classic world cuisine guides.
                 </p>
               </div>
 
-              <Link
-                href="/world-cuisines"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-800 hover:bg-amber-700 text-white text-xs font-bold transition-colors self-start shrink-0"
-              >
-                <Globe className="w-4 h-4" />
-                <span>Open World Cuisines Blog</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2.5 self-start shrink-0">
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-800 hover:bg-amber-700 text-white text-xs font-bold transition-colors"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Open blog.cookreel.com ({WORLD_CUISINES_BLOG_ARTICLES.length} Articles)</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/world-cuisines"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:border-amber-800 text-slate-800 text-xs font-bold transition-colors"
+                >
+                  <Globe className="w-4 h-4 text-amber-800" />
+                  <span>World Cuisines Hub</span>
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -689,7 +698,7 @@ export default function CookReelHomePage() {
                     <div className="p-4 space-y-2">
                       <h3 className="font-serif text-base font-bold text-slate-900 leading-snug line-clamp-2">
                         <Link
-                          href="/world-cuisines"
+                          href={`/blog/${art.slug}`}
                           className="hover:text-amber-800"
                         >
                           {art.titleEn}
@@ -703,7 +712,7 @@ export default function CookReelHomePage() {
 
                   <div className="p-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <Link
-                      href="/world-cuisines"
+                      href={`/blog/${art.slug}`}
                       className="text-xs font-bold text-slate-800 hover:text-amber-800"
                     >
                       Read Blog Article →

@@ -92,6 +92,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        {/* Google tag (GTM-PSRL4X6Z) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PSRL4X6Z"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}

@@ -19,12 +19,12 @@ import {
   Play,
   CheckCircle2,
 } from 'lucide-react';
-import { SITE_ORIGIN } from '@/lib/cookreel-data';
-import {
-  BLOG_SUBDOMAIN_ORIGIN,
-  WORLD_CUISINES_BLOG_ARTICLES,
-} from '@/lib/world-cuisines-data';
+import { SITE_ORIGIN, findRecipeBySlug } from '@/lib/cookreel-data';
+import { WORLD_CUISINES_BLOG_ARTICLES } from '@/lib/world-cuisines-data';
+import { readDatabase } from '@/lib/server-db';
+import { buildBlogArticleRichSchemaGraph } from '@/lib/recipe-schema';
 import { SiteHeader, SiteFooter } from '@/components/SiteHeaderFooter';
+import { BlogArticleRichSchemaPanel } from '@/components/BlogArticleRichSchemaPanel';
 
 interface BlogArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -92,60 +92,25 @@ export default async function SingleBlogArticlePage({
     notFound();
   }
 
+  const linkedRecipe = findRecipeBySlug(article.relatedRecipeSlug);
+  const effectiveVideoUrl = article.videoUrl || linkedRecipe?.videoUrl;
+
+  const db = readDatabase();
+  const approvedReviews = linkedRecipe
+    ? (db.reviews || []).filter(
+        (rev) => rev.recipeId === linkedRecipe.id && rev.status === 'approved'
+      )
+    : [];
+
   const relatedArticles = WORLD_CUISINES_BLOG_ARTICLES.filter(
     (a) => a.id !== article.id
   ).slice(0, 4);
 
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BlogPosting',
-        '@id': `${SITE_ORIGIN}/blog/${article.slug}#article`,
-        mainEntityOfPage: `${SITE_ORIGIN}/blog/${article.slug}`,
-        url: `${SITE_ORIGIN}/blog/${article.slug}`,
-        sameAs: `${BLOG_SUBDOMAIN_ORIGIN}/${article.slug}`,
-        headline: article.titleEn,
-        description: article.subtitleEn,
-        image: [`${SITE_ORIGIN}${article.heroImage}`],
-        datePublished: article.publishedDate,
-        dateModified: article.updatedDate,
-        author: {
-          '@type': 'Organization',
-          name: 'CookReel Editorial',
-          url: `${SITE_ORIGIN}/about`,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'CookReel',
-          url: SITE_ORIGIN,
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_ORIGIN,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'blog.cookreel.com',
-            item: `${SITE_ORIGIN}/blog`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: article.dishNameEn,
-            item: `${SITE_ORIGIN}/blog/${article.slug}`,
-          },
-        ],
-      },
-    ],
-  };
+  // Unified @graph combining BlogPosting + Recipe + VideoObject (with Clips) + BreadcrumbList
+  const articleSchema = buildBlogArticleRichSchemaGraph(
+    article,
+    approvedReviews
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
@@ -187,7 +152,7 @@ export default async function SingleBlogArticlePage({
           </Link>
         </div>
 
-        {/* Full Article Card */}
+        {/* Full Article & Practical Recipe Card */}
         <article className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200">
             <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-5">
@@ -205,7 +170,7 @@ export default async function SingleBlogArticlePage({
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-500">
                     <Clock className="w-3.5 h-3.5 text-amber-800" />
-                    {article.readingMinutes} min read
+                    {article.readingMinutes} min read · {article.prepAndCookSummaryEn}
                   </span>
                 </div>
 
@@ -240,11 +205,14 @@ export default async function SingleBlogArticlePage({
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] bg-slate-950 flex flex-col justify-between">
-              {article.videoUrl ? (
+            <div
+              id="companion-video"
+              className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] bg-slate-950 flex flex-col justify-between"
+            >
+              {effectiveVideoUrl ? (
                 <div className="relative w-full h-full min-h-[280px] sm:min-h-[360px] flex flex-col">
                   <video
-                    src={article.videoUrl}
+                    src={effectiveVideoUrl}
                     poster={article.heroImage}
                     controls
                     autoPlay
@@ -257,7 +225,7 @@ export default async function SingleBlogArticlePage({
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                     <span className="px-2.5 py-1 rounded bg-slate-950/90 text-amber-300 border border-amber-400/30 text-[11px] font-mono font-bold inline-flex items-center gap-1.5">
                       <Play className="w-3 h-3 fill-current" />
-                      <span>Companion Cooking Video · 0:12</span>
+                      <span>Companion Cooking Video · 0:12 (PT12S)</span>
                     </span>
                     <span className="px-2.5 py-1 rounded bg-amber-800/95 text-white text-[11px] font-mono font-bold">
                       {article.countryOriginEn}
@@ -318,13 +286,14 @@ export default async function SingleBlogArticlePage({
                         </span>
                       </h2>
                       <span className="px-2 py-0.5 rounded bg-amber-800 text-white text-[11px] font-mono font-bold">
-                        3 Visual Stages
+                        3 Visual Key Moments
                       </span>
                     </div>
                     <div className="grid grid-cols-1 gap-2.5">
                       {article.videoBreakdownStagesEn.map((st, idx) => (
                         <div
                           key={idx}
+                          id={`video-stage-${idx + 1}`}
                           className="p-3.5 rounded-lg bg-white border border-amber-200/90 flex items-start gap-3"
                         >
                           <span className="px-2 py-1 rounded bg-slate-900 text-amber-300 font-mono text-[11px] font-bold shrink-0">
@@ -347,12 +316,15 @@ export default async function SingleBlogArticlePage({
               <section className="space-y-4 pt-6 border-t border-slate-200">
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
                   <Flame className="w-5 h-5 text-amber-800 shrink-0" />
-                  <span>2. Signature Regional Technique Step-by-Step</span>
+                  <span>
+                    2. Practical Step-by-Step Recipe Instructions (HowToStep)
+                  </span>
                 </h2>
                 <div className="space-y-3">
                   {article.signatureTechniqueStepsEn.map((step, idx) => (
                     <div
                       key={idx}
+                      id={`step-${idx + 1}`}
                       className="p-4 rounded-xl bg-[#FAF9F6] border border-slate-200/90 flex items-start gap-3.5"
                     >
                       <span className="w-7 h-7 rounded-full bg-amber-800 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -373,6 +345,72 @@ export default async function SingleBlogArticlePage({
             </div>
 
             <div className="lg:col-span-5 space-y-6">
+              {/* Practical Measured Recipe Card (backs the Recipe JSON-LD node) */}
+              {linkedRecipe && (
+                <div
+                  id="recipe"
+                  className="rounded-xl border-2 border-amber-800/30 bg-white p-5 space-y-4 shadow-xs"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div className="text-xs font-mono uppercase tracking-widest text-amber-900 font-bold flex items-center gap-1.5">
+                      <Utensils className="w-4 h-4 text-amber-800" />
+                      <span>Practical Recipe Specs &amp; Measured Ingredients</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-mono font-bold">
+                      Schema: Recipe
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="p-2.5 rounded-lg bg-[#FAF9F6] border border-slate-200">
+                      <div className="text-[10px] font-mono uppercase text-slate-500">
+                        Prep Time
+                      </div>
+                      <div className="font-mono text-xs font-bold text-slate-900">
+                        {linkedRecipe.prepMinutes} mins
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-[#FAF9F6] border border-slate-200">
+                      <div className="text-[10px] font-mono uppercase text-slate-500">
+                        Cook Time
+                      </div>
+                      <div className="font-mono text-xs font-bold text-slate-900">
+                        {linkedRecipe.cookMinutes} mins
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-[#FAF9F6] border border-slate-200">
+                      <div className="text-[10px] font-mono uppercase text-slate-500">
+                        Nutrition
+                      </div>
+                      <div className="font-mono text-xs font-bold text-slate-900">
+                        {linkedRecipe.calories} kcal · {linkedRecipe.proteinGrams}g P
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-bold text-slate-900 font-serif">
+                      Measured Ingredients ({linkedRecipe.titleEn}):
+                    </div>
+                    <ul className="space-y-1.5 text-xs text-slate-700">
+                      {linkedRecipe.ingredientsEn.map((ing, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 last:border-0"
+                        >
+                          <span className="font-medium text-slate-800">
+                            {ing.item}
+                          </span>
+                          <span className="font-mono font-bold text-amber-900 shrink-0">
+                            {ing.amount} {ing.unit}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
               <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-5 space-y-3">
                 <div className="text-xs font-mono uppercase tracking-widest text-amber-900 font-bold flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-amber-800" />
@@ -433,7 +471,7 @@ export default async function SingleBlogArticlePage({
                     href={`/recipes/${article.relatedRecipeSlug}`}
                     className="w-full py-3 px-4 rounded-lg bg-amber-800 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
                   >
-                    <span>Open Recipe: {article.relatedRecipeTitleEn}</span>
+                    <span>Open Interactive Recipe: {article.relatedRecipeTitleEn}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </div>
@@ -441,6 +479,15 @@ export default async function SingleBlogArticlePage({
             </div>
           </div>
         </article>
+
+        {/* Verified Reader Ratings + Combined BlogPosting/Recipe/VideoObject JSON-LD Inspector */}
+        <BlogArticleRichSchemaPanel
+          articleSlug={article.slug}
+          dishNameEn={article.dishNameEn}
+          recipeId={linkedRecipe?.id}
+          initialReviews={approvedReviews}
+          schemaGraph={articleSchema}
+        />
 
         {/* Related Blog Articles on blog.cookreel.com */}
         <section className="space-y-4">
